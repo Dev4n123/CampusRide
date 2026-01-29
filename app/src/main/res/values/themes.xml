@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ================= BASE THEME ================= -->
+    <style name="Base.Theme.SplashActivity"
+        parent="Theme.MaterialComponents.DayNight.NoActionBar">
+
+        <!-- Primary colors -->
+        <item name="colorPrimary">#1F51BA</item>
+        <item name="colorPrimaryVariant">#1F51BA</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+
+        <item name="colorSecondary">#1F51BA</item>
+        <item name="colorOnSecondary">@android:color/white</item>
+
+        <!-- 🔥 CRITICAL SYSTEM BAR FIXES -->
+        <item name="android:statusBarColor">#1F51BA</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowTranslucentStatus">false</item>
+
+    </style>
+
+    <!-- ================= APP THEME ================= -->
+    <style name="Theme.SplashActivity"
+        parent="Base.Theme.SplashActivity" />
+
+</resources>

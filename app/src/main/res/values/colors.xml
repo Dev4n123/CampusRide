@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <!-- Screen background -->
+    <color name="screen_bg">#F5F7FA</color>
+
+    <!-- Card background (LOCKED) -->
+    <color name="card_bg">#FFFFFF</color>
+
+    <!-- Stat card background -->
+    <color name="stat_card_bg">#424242</color>
+
+    <!-- Text -->
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+
+</resources>

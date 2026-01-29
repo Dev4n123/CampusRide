@@ -1,0 +1,28 @@
+<!-- res/menu/bottom_nav_menu.xml -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_bottom_dashboard"
+        android:icon="@drawable/ic_dashboard"
+        android:title="Dashboard"
+        android:enabled="true" />
+
+    <item
+        android:id="@+id/nav_bottom_pending"
+        android:icon="@drawable/ic_clipboard"
+        android:title="Pending"
+        android:enabled="true" />
+
+    <item
+        android:id="@+id/nav_bottom_buses"
+        android:icon="@drawable/ic_bus"
+        android:title="Buses"
+        android:enabled="true" />
+
+    <item
+        android:id="@+id/nav_bottom_reports"
+        android:icon="@drawable/ic_reports"
+        android:title="Reports"
+        android:enabled="true" />
+
+</menu>
