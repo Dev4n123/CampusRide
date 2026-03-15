@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:minHeight="56dp">
+
+    <LinearLayout
+        android:layout_width="24dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+        <View
+            android:id="@+id/vLineBefore"
+            android:layout_width="2dp"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="#BDBDBD" />
+        <View
+            android:id="@+id/vDot"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:background="@drawable/dot_normal" />
+        <View
+            android:id="@+id/vLineAfter"
+            android:layout_width="2dp"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="#BDBDBD" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="10dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/tvStopName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Stop Name"
+                android:textSize="13sp"
+                android:textColor="#212121" />
+            <TextView
+                android:id="@+id/tvMyStopBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="● MY STOP"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:textColor="#1976D2"
+                android:layout_marginTop="2dp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvMorningTime"
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:text="--"
+            android:textSize="12sp"
+            android:textColor="#E65100"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:background="#FFF3E0"
+            android:padding="4dp" />
+
+        <TextView
+            android:id="@+id/tvEveningTime"
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:text="--"
+            android:textSize="12sp"
+            android:textColor="#1565C0"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:background="#E3F2FD"
+            android:padding="4dp"
+            android:layout_marginStart="4dp" />
+
+    </LinearLayout>
+</LinearLayout>

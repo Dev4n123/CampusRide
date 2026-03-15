@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "SplashActivity"
+rootProject.name = "CampusRide"
 include(":app")

@@ -33,7 +33,7 @@ public class StudentDetailBottomSheet extends BottomSheetDialogFragment {
         b.putString(KEY_REG, s.getRegisterNo());
         b.putString(KEY_BUS, s.getBusNumber());
         b.putString(KEY_PHONE, s.getPhone());
-        b.putString(KEY_PAYMENT, s.getPaymentStatus());
+        b.putString(KEY_PAYMENT, s.getFeeStatus());
         b.putString(KEY_ID_STATUS, s.getIdStatus());
 
         sheet.setArguments(b);

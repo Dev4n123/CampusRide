@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingVertical="8dp"
+    android:paddingHorizontal="4dp"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- Stop Indicator with Timeline Line -->
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:paddingEnd="12dp">
+
+        <!-- Vertical Line (Timeline) -->
+        <View
+            android:id="@+id/timelineLine"
+            android:layout_width="2dp"
+            android:layout_height="match_parent"
+            android:layout_centerHorizontal="true"
+            android:background="#E0E0E0"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Circle Indicator -->
+        <View
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_centerInParent="true"
+            android:background="@drawable/bg_circle_gray"/>
+    </RelativeLayout>
+
+    <!-- Stop Content -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingVertical="4dp">
+
+        <!-- Stop Name -->
+        <TextView
+            android:id="@+id/tvStopName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Market Square"
+            android:textSize="14sp"
+            android:textColor="#212121"
+            android:textStyle="normal"
+            android:fontFamily="sans-serif-medium"/>
+
+        <!-- Stop Details (Optional - can be hidden if not needed) -->
+        <TextView
+            android:id="@+id/tvStopDetails"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="2 min away"
+            android:textSize="11sp"
+            android:textColor="#757575"
+            android:layout_marginTop="2dp"
+            android:visibility="gone"/>
+    </LinearLayout>
+
+    <!-- Stop Number Badge (Optional) -->
+    <TextView
+        android:id="@+id/tvStopNumber"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:text="1"
+        android:textSize="11sp"
+        android:textColor="#757575"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:background="@drawable/bg_stop_number"
+        android:visibility="gone"/>
+
+    <!-- Chevron Icon (Optional) -->
+    <ImageView
+        android:id="@+id/ivStopChevron"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:src="@drawable/ic_chevron_right"
+        app:tint="#BDBDBD"
+        android:layout_marginStart="8dp"
+        android:visibility="gone"/>
+
+</LinearLayout>

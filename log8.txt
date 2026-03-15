@@ -1,0 +1,1096 @@
+﻿
+  log.txt:1:--------- 
+beginning of crash
+> log.txt:2:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: FATAL 
+EXCEPTION: main
+  log.txt:3:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: Process: 
+com.example.campusride, PID: 
+23190
+  log.txt:4:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: java.lang.Cla
+ssCastException: androidx.car
+dview.widget.CardView cannot 
+be cast to com.google.android
+.material.card.MaterialCardVi
+ew
+  log.txt:5:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at com.examp
+le.campusride.AdminAssignInCh
+argeActivity$StaffAdapter$VH.
+<init>(AdminAssignInChargeAct
+ivity.java:383)
+  log.txt:6:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at com.examp
+le.campusride.AdminAssignInCh
+argeActivity$StaffAdapter.onC
+reateViewHolder(AdminAssignIn
+ChargeActivity.java:345)
+  log.txt:7:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at com.examp
+le.campusride.AdminAssignInCh
+argeActivity$StaffAdapter.onC
+reateViewHolder(AdminAssignIn
+ChargeActivity.java:335)
+  log.txt:8:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at androidx.
+recyclerview.widget.RecyclerV
+iew$Adapter.createViewHolder(
+RecyclerView.java:7078)
+  log.txt:9:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at androidx.
+recyclerview.widget.RecyclerV
+iew$Recycler.tryGetViewHolder
+ForPositionByDeadline(Recycle
+rView.java:6235)
+  log.txt:10:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at androidx.
+recyclerview.widget.RecyclerV
+iew$Recycler.getViewForPositi
+on(RecyclerView.java:6118)
+  log.txt:11:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at androidx.
+recyclerview.widget.RecyclerV
+iew$Recycler.getViewForPositi
+on(RecyclerView.java:6114)
+  log.txt:12:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at androidx.
+recyclerview.widget.LinearLay
+outManager$LayoutState.next(L
+inearLayoutManager.java:2303)
+  log.txt:13:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at androidx.
+recyclerview.widget.LinearLay
+outManager.layoutChunk(Linear
+LayoutManager.java:1627)
+  log.txt:14:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at androidx.
+recyclerview.widget.LinearLay
+outManager.fill(LinearLayoutM
+anager.java:1587)
+  log.txt:15:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at androidx.
+recyclerview.widget.LinearLay
+outManager.onLayoutChildren(L
+inearLayoutManager.java:665)
+  log.txt:16:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at androidx.
+recyclerview.widget.RecyclerV
+iew.dispatchLayoutStep2(Recyc
+lerView.java:4134)
+  log.txt:17:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at androidx.
+recyclerview.widget.RecyclerV
+iew.onMeasure(RecyclerView.ja
+va:3540)
+  log.txt:18:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at android.v
+iew.View.measure(View.java:22
+333)
+  log.txt:19:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at android.v
+iew.ViewGroup.measureChildWit
+hMargins(ViewGroup.java:6704)
+  log.txt:20:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at android.w
+idget.LinearLayout.measureChi
+ldBeforeLayout(LinearLayout.j
+ava:1514)
+  log.txt:21:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at android.w
+idget.LinearLayout.measureVer
+tical(LinearLayout.java:806)
+  log.txt:22:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at android.w
+idget.LinearLayout.onMeasure(
+LinearLayout.java:685)
+  log.txt:23:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at android.v
+iew.View.measure(View.java:22
+333)
+  log.txt:24:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at android.v
+iew.ViewGroup.measureChildWit
+hMargins(ViewGroup.java:6704)
+  log.txt:25:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at android.w
+idget.LinearLayout.measureChi
+ldBeforeLayout(LinearLayout.j
+ava:1514)
+  log.txt:26:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at android.w
+idget.LinearLayout.measureVer
+tical(LinearLayout.java:806)
+  log.txt:27:03-05 
+09:21:44.405 23190 23190 E 
+AndroidRuntime: 	at android.w
+idget.LinearLayout.onMeasure(
+LinearLayout.java:685)
+  log.txt:86:03-05 
+09:21:44.407 23190 23190 E 
+AndroidRuntime: 	at java.lang
+.reflect.Method.invoke(Native
+ Method)
+  log.txt:87:03-05 
+09:21:44.407 23190 23190 E 
+AndroidRuntime: 	at com.andro
+id.internal.os.RuntimeInit$Me
+thodAndArgsCaller.run(Runtime
+Init.java:523)
+  log.txt:88:03-05 
+09:21:44.407 23190 23190 E 
+AndroidRuntime: 	at com.andro
+id.internal.os.ZygoteInit.mai
+n(ZygoteInit.java:836)
+> log.txt:89:03-05 
+10:54:22.822 25173 25173 E 
+AndroidRuntime: FATAL 
+EXCEPTION: main
+  log.txt:90:03-05 
+10:54:22.822 25173 25173 E 
+AndroidRuntime: Process: 
+com.example.campusride, PID: 
+25173
+  log.txt:91:03-05 
+10:54:22.822 25173 25173 E 
+AndroidRuntime: java.lang.Nul
+lPointerException: Attempt 
+to invoke virtual method 
+'double java.lang.Double.doub
+leValue()' on a null object 
+reference
+  log.txt:92:03-05 
+10:54:22.822 25173 25173 E 
+AndroidRuntime: 	at com.examp
+le.campusride.BusTrackingActi
+vity.updatePathwayProgress(Bu
+sTrackingActivity.java:350)
+  log.txt:93:03-05 
+10:54:22.822 25173 25173 E 
+AndroidRuntime: 	at com.examp
+le.campusride.BusTrackingActi
+vity.lambda$loadStops$5$com-e
+xample-campusride-BusTracking
+Activity(BusTrackingActivity.
+java:214)
+  log.txt:94:03-05 
+10:54:22.822 25173 25173 E 
+AndroidRuntime: 	at com.examp
+le.campusride.BusTrackingActi
+vity$$ExternalSyntheticLambda
+6.onSuccess(D8$$SyntheticClas
+s:0)
+  log.txt:95:03-05 
+10:54:22.822 25173 25173 E 
+AndroidRuntime: 	at com.googl
+e.android.gms.tasks.zzm.run(c
+om.google.android.gms:play-se
+rvices-tasks@@18.1.0:1)
+  log.txt:96:03-05 
+10:54:22.822 25173 25173 E 
+AndroidRuntime: 	at android.o
+s.Handler.handleCallback(Hand
+ler.java:790)
+  log.txt:97:03-05 
+10:54:22.822 25173 25173 E 
+AndroidRuntime: 	at android.o
+s.Handler.dispatchMessage(Han
+dler.java:99)
+  log.txt:98:03-05 
+10:54:22.822 25173 25173 E 
+AndroidRuntime: 	at android.o
+s.Looper.loop(Looper.java:198
+)
+  log.txt:99:03-05 
+10:54:22.822 25173 25173 E 
+AndroidRuntime: 	at android.a
+pp.ActivityThread.main(Activi
+tyThread.java:7055)
+  log.txt:100:03-05 
+10:54:22.822 25173 25173 E 
+AndroidRuntime: 	at java.lang
+.reflect.Method.invoke(Native
+ Method)
+  log.txt:101:03-05 
+10:54:22.822 25173 25173 E 
+AndroidRuntime: 	at com.andro
+id.internal.os.RuntimeInit$Me
+thodAndArgsCaller.run(Runtime
+Init.java:523)
+  log.txt:102:03-05 
+10:54:22.822 25173 25173 E 
+AndroidRuntime: 	at com.andro
+id.internal.os.ZygoteInit.mai
+n(ZygoteInit.java:836)
+> log.txt:103:03-05 
+10:54:53.267 30444 30444 E 
+AndroidRuntime: FATAL 
+EXCEPTION: main
+  log.txt:104:03-05 
+10:54:53.267 30444 30444 E 
+AndroidRuntime: Process: 
+com.example.campusride, PID: 
+30444
+  log.txt:105:03-05 
+10:54:53.267 30444 30444 E 
+AndroidRuntime: java.lang.Nul
+lPointerException: Attempt 
+to invoke virtual method 
+'double java.lang.Double.doub
+leValue()' on a null object 
+reference
+  log.txt:106:03-05 
+10:54:53.267 30444 30444 E 
+AndroidRuntime: 	at com.examp
+le.campusride.BusTrackingActi
+vity.updatePathwayProgress(Bu
+sTrackingActivity.java:350)
+  log.txt:107:03-05 
+10:54:53.267 30444 30444 E 
+AndroidRuntime: 	at com.examp
+le.campusride.BusTrackingActi
+vity.lambda$loadStops$5$com-e
+xample-campusride-BusTracking
+Activity(BusTrackingActivity.
+java:214)
+  log.txt:108:03-05 
+10:54:53.267 30444 30444 E 
+AndroidRuntime: 	at com.examp
+le.campusride.BusTrackingActi
+vity$$ExternalSyntheticLambda
+6.onSuccess(D8$$SyntheticClas
+s:0)
+  log.txt:109:03-05 
+10:54:53.267 30444 30444 E 
+AndroidRuntime: 	at com.googl
+e.android.gms.tasks.zzm.run(c
+om.google.android.gms:play-se
+rvices-tasks@@18.1.0:1)
+  log.txt:110:03-05 
+10:54:53.267 30444 30444 E 
+AndroidRuntime: 	at android.o
+s.Handler.handleCallback(Hand
+ler.java:790)
+  log.txt:111:03-05 
+10:54:53.267 30444 30444 E 
+AndroidRuntime: 	at android.o
+s.Handler.dispatchMessage(Han
+dler.java:99)
+  log.txt:112:03-05 
+10:54:53.267 30444 30444 E 
+AndroidRuntime: 	at android.o
+s.Looper.loop(Looper.java:198
+)
+  log.txt:113:03-05 
+10:54:53.267 30444 30444 E 
+AndroidRuntime: 	at android.a
+pp.ActivityThread.main(Activi
+tyThread.java:7055)
+  log.txt:114:03-05 
+10:54:53.267 30444 30444 E 
+AndroidRuntime: 	at java.lang
+.reflect.Method.invoke(Native
+ Method)
+  log.txt:115:03-05 
+10:54:53.267 30444 30444 E 
+AndroidRuntime: 	at com.andro
+id.internal.os.RuntimeInit$Me
+thodAndArgsCaller.run(Runtime
+Init.java:523)
+  log.txt:116:03-05 
+10:54:53.267 30444 30444 E 
+AndroidRuntime: 	at com.andro
+id.internal.os.ZygoteInit.mai
+n(ZygoteInit.java:836)
+> log.txt:117:03-05 
+11:28:13.855 31276 31276 E 
+AndroidRuntime: FATAL 
+EXCEPTION: main
+  log.txt:118:03-05 
+11:28:13.855 31276 31276 E 
+AndroidRuntime: Process: 
+com.example.campusride, PID: 
+31276
+  log.txt:119:03-05 
+11:28:13.855 31276 31276 E 
+AndroidRuntime: java.lang.Nul
+lPointerException: Attempt 
+to invoke virtual method 
+'double java.lang.Double.doub
+leValue()' on a null object 
+reference
+  log.txt:120:03-05 
+11:28:13.855 31276 31276 E 
+AndroidRuntime: 	at com.examp
+le.campusride.BusTrackingActi
+vity.updatePathwayProgress(Bu
+sTrackingActivity.java:350)
+  log.txt:121:03-05 
+11:28:13.855 31276 31276 E 
+AndroidRuntime: 	at com.examp
+le.campusride.BusTrackingActi
+vity.lambda$loadStops$5$com-e
+xample-campusride-BusTracking
+Activity(BusTrackingActivity.
+java:214)
+  log.txt:122:03-05 
+11:28:13.855 31276 31276 E 
+AndroidRuntime: 	at com.examp
+le.campusride.BusTrackingActi
+vity$$ExternalSyntheticLambda
+6.onSuccess(D8$$SyntheticClas
+s:0)
+  log.txt:123:03-05 
+11:28:13.855 31276 31276 E 
+AndroidRuntime: 	at com.googl
+e.android.gms.tasks.zzm.run(c
+om.google.android.gms:play-se
+rvices-tasks@@18.1.0:1)
+  log.txt:124:03-05 
+11:28:13.855 31276 31276 E 
+AndroidRuntime: 	at android.o
+s.Handler.handleCallback(Hand
+ler.java:790)
+  log.txt:125:03-05 
+11:28:13.855 31276 31276 E 
+AndroidRuntime: 	at android.o
+s.Handler.dispatchMessage(Han
+dler.java:99)
+  log.txt:126:03-05 
+11:28:13.855 31276 31276 E 
+AndroidRuntime: 	at android.o
+s.Looper.loop(Looper.java:198
+)
+  log.txt:127:03-05 
+11:28:13.855 31276 31276 E 
+AndroidRuntime: 	at android.a
+pp.ActivityThread.main(Activi
+tyThread.java:7055)
+  log.txt:128:03-05 
+11:28:13.855 31276 31276 E 
+AndroidRuntime: 	at java.lang
+.reflect.Method.invoke(Native
+ Method)
+  log.txt:129:03-05 
+11:28:13.855 31276 31276 E 
+AndroidRuntime: 	at com.andro
+id.internal.os.RuntimeInit$Me
+thodAndArgsCaller.run(Runtime
+Init.java:523)
+  log.txt:130:03-05 
+11:28:13.855 31276 31276 E 
+AndroidRuntime: 	at com.andro
+id.internal.os.ZygoteInit.mai
+n(ZygoteInit.java:836)
+> log.txt:131:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: FATAL 
+EXCEPTION: main
+  log.txt:132:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: Process: 
+com.example.campusride, PID: 
+5491
+  log.txt:133:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 
+java.lang.RuntimeException: 
+Could not deserialize 
+object. Failed to convert a 
+value of type 
+java.lang.String to int 
+(found in field 'stop_order')
+  log.txt:134:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper.deserializeErr
+or(CustomClassMapper.java:565
+)
+  log.txt:135:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper.convertInteger
+(CustomClassMapper.java:413)
+  log.txt:136:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper.deserializeToP
+rimitive(CustomClassMapper.ja
+va:322)
+  log.txt:137:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper.deserializeToC
+lass(CustomClassMapper.java:2
+31)
+  log.txt:138:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper.deserializeToT
+ype(CustomClassMapper.java:19
+4)
+  log.txt:139:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper.access$300(Cus
+tomClassMapper.java:57)
+  log.txt:140:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper$BeanMapper.des
+erialize(CustomClassMapper.ja
+va:788)
+  log.txt:141:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper$BeanMapper.des
+erialize(CustomClassMapper.ja
+va:751)
+  log.txt:142:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper.convertBean(Cu
+stomClassMapper.java:544)
+  log.txt:143:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper.deserializeToC
+lass(CustomClassMapper.java:2
+55)
+  log.txt:144:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper.convertToCusto
+mClass(CustomClassMapper.java
+:103)
+  log.txt:145:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.Document
+Snapshot.toObject(DocumentSna
+pshot.java:183)
+  log.txt:146:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.QueryDoc
+umentSnapshot.toObject(QueryD
+ocumentSnapshot.java:116)
+  log.txt:147:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.Document
+Snapshot.toObject(DocumentSna
+pshot.java:161)
+  log.txt:148:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.QueryDoc
+umentSnapshot.toObject(QueryD
+ocumentSnapshot.java:97)
+  log.txt:149:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at com.examp
+le.campusride.BusTrackingActi
+vity.lambda$loadStops$5$com-e
+xample-campusride-BusTracking
+Activity(BusTrackingActivity.
+java:208)
+  log.txt:150:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at com.examp
+le.campusride.BusTrackingActi
+vity$$ExternalSyntheticLambda
+6.onSuccess(D8$$SyntheticClas
+s:0)
+  log.txt:151:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at com.googl
+e.android.gms.tasks.zzm.run(c
+om.google.android.gms:play-se
+rvices-tasks@@18.1.0:1)
+  log.txt:152:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at android.o
+s.Handler.handleCallback(Hand
+ler.java:790)
+  log.txt:153:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at android.o
+s.Handler.dispatchMessage(Han
+dler.java:99)
+  log.txt:154:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at android.o
+s.Looper.loop(Looper.java:198
+)
+  log.txt:155:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at android.a
+pp.ActivityThread.main(Activi
+tyThread.java:7055)
+  log.txt:156:03-05 
+11:45:20.378  5491  5491 E 
+AndroidRuntime: 	at java.lang
+.reflect.Method.invoke(Native
+ Method)
+  log.txt:176:03-05 
+11:56:27.588  8580  8580 F 
+DEBUG   : backtrace:
+  log.txt:177:03-05 
+11:56:27.589  8580  8580 F 
+DEBUG   :     #00 pc 
+00000000004cce44  
+/system/bin/adbd (abort+120)
+  log.txt:178:03-05 
+11:56:27.589  8580  8580 F 
+DEBUG   :     #01 pc 
+00000000004cce18  
+/system/bin/adbd (abort+76)
+> log.txt:179:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: FATAL 
+EXCEPTION: main
+  log.txt:180:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: Process: 
+com.example.campusride, PID: 
+6697
+  log.txt:181:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 
+java.lang.RuntimeException: 
+Could not deserialize 
+object. Failed to convert a 
+value of type 
+java.lang.String to int 
+(found in field 'stop_order')
+  log.txt:182:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper.deserializeErr
+or(CustomClassMapper.java:565
+)
+  log.txt:183:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper.convertInteger
+(CustomClassMapper.java:413)
+  log.txt:184:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper.deserializeToP
+rimitive(CustomClassMapper.ja
+va:322)
+  log.txt:185:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper.deserializeToC
+lass(CustomClassMapper.java:2
+31)
+  log.txt:186:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper.deserializeToT
+ype(CustomClassMapper.java:19
+4)
+  log.txt:187:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper.access$300(Cus
+tomClassMapper.java:57)
+  log.txt:188:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper$BeanMapper.des
+erialize(CustomClassMapper.ja
+va:788)
+  log.txt:189:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper$BeanMapper.des
+erialize(CustomClassMapper.ja
+va:751)
+  log.txt:190:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper.convertBean(Cu
+stomClassMapper.java:544)
+  log.txt:191:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper.deserializeToC
+lass(CustomClassMapper.java:2
+55)
+  log.txt:192:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.util.Cus
+tomClassMapper.convertToCusto
+mClass(CustomClassMapper.java
+:103)
+  log.txt:193:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.Document
+Snapshot.toObject(DocumentSna
+pshot.java:183)
+  log.txt:194:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.QueryDoc
+umentSnapshot.toObject(QueryD
+ocumentSnapshot.java:116)
+  log.txt:195:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.Document
+Snapshot.toObject(DocumentSna
+pshot.java:161)
+  log.txt:196:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at com.googl
+e.firebase.firestore.QueryDoc
+umentSnapshot.toObject(QueryD
+ocumentSnapshot.java:97)
+  log.txt:197:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at com.examp
+le.campusride.BusTrackingActi
+vity.lambda$loadStops$5$com-e
+xample-campusride-BusTracking
+Activity(BusTrackingActivity.
+java:208)
+  log.txt:198:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at com.examp
+le.campusride.BusTrackingActi
+vity$$ExternalSyntheticLambda
+6.onSuccess(D8$$SyntheticClas
+s:0)
+  log.txt:199:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at com.googl
+e.android.gms.tasks.zzm.run(c
+om.google.android.gms:play-se
+rvices-tasks@@18.1.0:1)
+  log.txt:200:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at android.o
+s.Handler.handleCallback(Hand
+ler.java:790)
+  log.txt:201:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at android.o
+s.Handler.dispatchMessage(Han
+dler.java:99)
+  log.txt:202:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at android.o
+s.Looper.loop(Looper.java:198
+)
+  log.txt:203:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at android.a
+pp.ActivityThread.main(Activi
+tyThread.java:7055)
+  log.txt:204:03-05 
+12:41:10.261  6697  6697 E 
+AndroidRuntime: 	at java.lang
+.reflect.Method.invoke(Native
+ Method)
+  log.txt:3097:03-07 
+07:54:37.544  1840  4040 D 
+NetworkPolicy: uid 10033 is 
+allowed on unmetered network
+  log.txt:3098:03-07 
+07:54:45.077  1840  3759 I 
+ActivityManager: START u0 {cm
+p=com.example.campusride/.Adm
+inNotificationsActivity (has 
+extras)} from uid 10213 and 
+from pid 17212
+  log.txt:3099:03-07 
+07:54:45.107  1840  3759 V 
+WindowManager: Changing 
+focus from Window{464baad u0 
+com.example.campusride/com.ex
+ample.campusride.AdminDashboa
+rdActivity} to null
+> log.txt:3100:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: FATAL 
+EXCEPTION: main
+  log.txt:3101:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: Process: 
+com.example.campusride, PID: 
+17212
+  log.txt:3102:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: 
+java.lang.RuntimeException: 
+Unable to start activity Comp
+onentInfo{com.example.campusr
+ide/com.example.campusride.Ad
+minNotificationsActivity}: ja
+va.lang.ClassCastException: a
+ndroidx.core.widget.NestedScr
+ollView cannot be cast to 
+android.widget.LinearLayout
+  log.txt:3103:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: 	at android.a
+pp.ActivityThread.performLaun
+chActivity(ActivityThread.jav
+a:2995)
+  log.txt:3104:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: 	at android.a
+pp.ActivityThread.handleLaunc
+hActivity(ActivityThread.java
+:3073)
+  log.txt:3105:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: 	at android.a
+pp.ActivityThread.-wrap11(Unk
+nown Source:0)
+  log.txt:3106:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: 	at android.a
+pp.ActivityThread$H.handleMes
+sage(ActivityThread.java:1774
+)
+  log.txt:3107:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: 	at android.o
+s.Handler.dispatchMessage(Han
+dler.java:106)
+  log.txt:3108:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: 	at android.o
+s.Looper.loop(Looper.java:198
+)
+  log.txt:3109:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: 	at android.a
+pp.ActivityThread.main(Activi
+tyThread.java:7055)
+  log.txt:3110:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: 	at java.lang
+.reflect.Method.invoke(Native
+ Method)
+  log.txt:3111:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: 	at com.andro
+id.internal.os.RuntimeInit$Me
+thodAndArgsCaller.run(Runtime
+Init.java:523)
+  log.txt:3112:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: 	at com.andro
+id.internal.os.ZygoteInit.mai
+n(ZygoteInit.java:836)
+  log.txt:3113:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: Caused by: ja
+va.lang.ClassCastException: a
+ndroidx.core.widget.NestedScr
+ollView cannot be cast to 
+android.widget.LinearLayout
+  log.txt:3114:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: 	at com.examp
+le.campusride.AdminNotificati
+onsActivity.bindViews(AdminNo
+tificationsActivity.java:86)
+  log.txt:3115:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: 	at com.examp
+le.campusride.AdminNotificati
+onsActivity.onCreate(AdminNot
+ificationsActivity.java:72)
+  log.txt:3116:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: 	at android.a
+pp.Activity.performCreate(Act
+ivity.java:7314)
+  log.txt:3117:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: 	at android.a
+pp.Activity.performCreate(Act
+ivity.java:7305)
+  log.txt:3118:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: 	at android.a
+pp.Instrumentation.callActivi
+tyOnCreate(Instrumentation.ja
+va:1215)
+  log.txt:3119:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: 	at android.a
+pp.ActivityThread.performLaun
+chActivity(ActivityThread.jav
+a:2948)
+  log.txt:3120:03-07 
+07:54:45.842 17212 17212 E 
+AndroidRuntime: 	... 9 more
+  log.txt:3121:03-07 
+07:54:45.896  1840  4504 W 
+ActivityManager:   Force 
+finishing activity com.exampl
+e.campusride/.AdminNotificati
+onsActivity
+  log.txt:3122:03-07 
+07:54:45.905  1840  4504 W 
+ActivityManager:   Force 
+finishing activity 2 com.exam
+ple.campusride/.AdminDashboar
+dActivity
+  log.txt:3123:03-07 
+07:54:46.129  1840  4032 D 
+ConnectivityService: 
+ConnectivityService 
+NetworkRequestInfo 
+binderDied(NetworkRequest [ 
+TRACK_DEFAULT id=1323, [ 
+Capabilities: INTERNET&NOT_RE
+STRICTED&TRUSTED&NOT_VPN] ], 
+android.os.BinderProxy@7059b1
+)
+  log.txt:3124:03-07 
+07:54:46.129  1840  4160 D 
+ConnectivityService: 
+ConnectivityService 
+NetworkRequestInfo 
+binderDied(NetworkRequest [ 
+TRACK_DEFAULT id=1324, [ 
+Capabilities: INTERNET&NOT_RE
+STRICTED&TRUSTED&NOT_VPN] ], 
+android.os.BinderProxy@b104e9
+6)
+  log.txt:3125:03-07 
+07:54:46.130  1840  2566 D 
+ConnectivityService: 
+releasing NetworkRequest [ 
+TRACK_DEFAULT id=1324, [ 
+Capabilities: INTERNET&NOT_RE
+STRICTED&TRUSTED&NOT_VPN] ] 
+(release request)
+  log.txt:6566:03-07 
+08:00:38.114 19767 19795 I 
+zygote64: Increasing code 
+cache capacity to 2MB
+  log.txt:6567:03-07 
+08:00:38.115 19767 19795 I 
+zygote64: Compiler allocated 
+4MB to compile void android.v
+iew.View.<init>(android.conte
+nt.Context, 
+android.util.AttributeSet, 
+int, int)
+  log.txt:6568:03-07 
+08:00:38.311 19767 19767 D 
+AndroidRuntime: Shutting 
+down VM
+> log.txt:6569:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: FATAL 
+EXCEPTION: main
+  log.txt:6570:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: Process: 
+com.example.campusride, PID: 
+19767
+  log.txt:6571:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: 
+java.lang.RuntimeException: 
+Unable to start activity Comp
+onentInfo{com.example.campusr
+ide/com.example.campusride.Ad
+minNotificationsActivity}: ja
+va.lang.ClassCastException: a
+ndroidx.core.widget.NestedScr
+ollView cannot be cast to 
+android.widget.LinearLayout
+  log.txt:6572:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: 	at android.a
+pp.ActivityThread.performLaun
+chActivity(ActivityThread.jav
+a:2995)
+  log.txt:6573:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: 	at android.a
+pp.ActivityThread.handleLaunc
+hActivity(ActivityThread.java
+:3073)
+  log.txt:6574:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: 	at android.a
+pp.ActivityThread.-wrap11(Unk
+nown Source:0)
+  log.txt:6575:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: 	at android.a
+pp.ActivityThread$H.handleMes
+sage(ActivityThread.java:1774
+)
+  log.txt:6576:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: 	at android.o
+s.Handler.dispatchMessage(Han
+dler.java:106)
+  log.txt:6577:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: 	at android.o
+s.Looper.loop(Looper.java:198
+)
+  log.txt:6578:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: 	at android.a
+pp.ActivityThread.main(Activi
+tyThread.java:7055)
+  log.txt:6579:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: 	at java.lang
+.reflect.Method.invoke(Native
+ Method)
+  log.txt:6580:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: 	at com.andro
+id.internal.os.RuntimeInit$Me
+thodAndArgsCaller.run(Runtime
+Init.java:523)
+  log.txt:6581:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: 	at com.andro
+id.internal.os.ZygoteInit.mai
+n(ZygoteInit.java:836)
+  log.txt:6582:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: Caused by: ja
+va.lang.ClassCastException: a
+ndroidx.core.widget.NestedScr
+ollView cannot be cast to 
+android.widget.LinearLayout
+  log.txt:6583:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: 	at com.examp
+le.campusride.AdminNotificati
+onsActivity.bindViews(AdminNo
+tificationsActivity.java:86)
+  log.txt:6584:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: 	at com.examp
+le.campusride.AdminNotificati
+onsActivity.onCreate(AdminNot
+ificationsActivity.java:72)
+  log.txt:6585:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: 	at android.a
+pp.Activity.performCreate(Act
+ivity.java:7314)
+  log.txt:6586:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: 	at android.a
+pp.Activity.performCreate(Act
+ivity.java:7305)
+  log.txt:6587:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: 	at android.a
+pp.Instrumentation.callActivi
+tyOnCreate(Instrumentation.ja
+va:1215)
+  log.txt:6588:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: 	at android.a
+pp.ActivityThread.performLaun
+chActivity(ActivityThread.jav
+a:2948)
+  log.txt:6589:03-07 
+08:00:38.319 19767 19767 E 
+AndroidRuntime: 	... 9 more
+  log.txt:6590:03-07 
+08:00:38.327  1840  4071 W 
+ActivityManager:   Force 
+finishing activity com.exampl
+e.campusride/.AdminNotificati
+onsActivity
+  log.txt:6591:03-07 
+08:00:38.334  1840  4071 W 
+ActivityManager:   Force 
+finishing activity 2 com.exam
+ple.campusride/.AdminDashboar
+dActivity
+  log.txt:6592:03-07 
+08:00:38.347   474   474 E 
+SELinux : avc:  denied  { 
+find } for interface=android.
+hardware.memtrack::IMemtrack 
+sid=u:r:priv_app:s0:c512,c768
+ pid=21026 scontext=u:r:priv_
+app:s0:c512,c768 tcontext=u:o
+bject_r:hal_memtrack_hwservic
+e:s0 
+tclass=hwservice_manager 
+permissive=0
+  log.txt:6593:03-07 
+08:00:38.348 21026 21298 E 
+memtrack: Couldn't load 
+memtrack module
+  log.txt:6594:03-07 
+08:00:38.348 21026 21298 W 
+android.os.Debug: failed to 
+get memory consumption info: 
+-1
+
+

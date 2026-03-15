@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "573117807921",
+    "project_id": "campusride-93321",
+    "storage_bucket": "campusride-93321.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:573117807921:android:cf45800d98ab74e7b74410",
+        "android_client_info": {
+          "package_name": "com.example.campusride"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDQiuTESc350-1OFGEi3nQwSzYVpC2gPlQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

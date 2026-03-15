@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Blue circle background -->
+    <path
+        android:fillColor="#E3F2FD"
+        android:pathData="M12,2
+                          A10,10 0 1,1 11.99,2 Z"/>
+
+    <!-- Info dot -->
+    <path
+        android:fillColor="#1976D2"
+        android:pathData="M12,6
+                          A1.5,1.5 0 1,1 11.99,6 Z"/>
+
+    <!-- Info line -->
+    <path
+        android:fillColor="#1976D2"
+        android:pathData="M11,10
+                          h2
+                          v8
+                          h-2
+                          z"/>
+</vector>

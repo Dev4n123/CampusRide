@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- res/values/colors.xml -->
 <resources>
 
     <!-- Base -->
@@ -10,12 +11,63 @@
 
     <!-- Card background (LOCKED) -->
     <color name="card_bg">#FFFFFF</color>
+    <color name="iconDefault">#666666</color>
+    <!-- Text -->
+    <color name="textPrimary">#212121</color>
+    <color name="textSecondary">#757575</color>
+    <color name="textTertiary">#BDBDBD</color>
 
     <!-- Stat card background -->
     <color name="stat_card_bg">#424242</color>
 
-    <!-- Text -->
-    <color name="text_primary">#212121</color>
-    <color name="text_secondary">#757575</color>
+    <!-- Primary Colors -->
+    <color name="primary_color">#1976D2</color>
+    <color name="primary_dark">#0D47A1</color>
+    <color name="primary_light">#BBDEFB</color>
+    <color name="accent_color">#FF5722</color>
 
+    <!-- Background Colors -->
+    <color name="background_color">#F5F7FA</color>
+    <color name="surface_color">#FFFFFF</color>
+
+    <!-- Status Colors -->
+    <color name="status_pending">#FF9800</color>
+    <color name="status_approved">#4CAF50</color>
+    <color name="status_rejected">#F44336</color>
+
+    <!-- Divider -->
+    <color name="divider_color">#E0E0E0</color>
+
+    <!-- Colorful Icon Colors -->
+    <color name="purple_500">#9C27B0</color>
+    <color name="green_500">#4CAF50</color>
+    <color name="green_600">#43A047</color>
+    <color name="blue_500">#2196F3</color>
+    <color name="orange_500">#FF9800</color>
+    <color name="teal_500">#009688</color>
+    <color name="red_500">#F44336</color>
+    <color name="indigo_500">#3F51B5</color>
+
+    <!-- Navigation Drawer Colors -->
+    <color name="header_blue">#1976D2</color>
+    <color name="selected_item_bg">#E3F2FD</color>
+    <color name="item_text_color">#424242</color>
+    <color name="logout_red">#D32F2F</color>
+    <color name="icon_color">#757575</color>
+    <color name="icon_selected_color">#2196F3</color>
+
+    <color name="colorPrimary">#1976D2</color>
+    <color name="colorPrimaryDark">#0D47A1</color>
+    <color name="colorAccent">#FF4081</color>
+
+    <color name="app_blue">#1976D2</color>
+    <color name="app_blue_dark">#0D47A1</color>
+
+    <color name="white_to_dark">#FFFFFF</color>
+    <color name="light_grey_to_dark">#F5F7FA</color>
+
+    <!-- Aliases for backward compatibility -->
+    <color name="text_primary">@color/textPrimary</color>
+    <color name="text_secondary">@color/textSecondary</color>
+    <color name="text_tertiary">@color/textTertiary</color>
 </resources>

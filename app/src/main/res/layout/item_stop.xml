@@ -1,13 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="8dp"
-    android:layout_marginBottom="8dp"
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
+    android:layout_marginBottom="16dp"
+    app:cardElevation="2dp"
     app:cardCornerRadius="16dp"
-    app:cardElevation="3dp"
-    app:cardBackgroundColor="@android:color/white">
+    app:strokeWidth="0dp"
+    app:cardBackgroundColor="@color/card_bg">
+
+    <!-- Add this notification view at the top of your existing XML -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/successNotificationCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:visibility="gone"
+        android:elevation="8dp"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="4dp"
+        android:background="@android:color/white">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="16dp"
+            android:gravity="center_vertical">
+
+            <!-- Green Check Icon (using a simple circle with checkmark) -->
+            <TextView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:text="✓"
+                android:textSize="18sp"
+                android:textColor="@android:color/white"
+                android:background="@android:color/holo_green_dark"
+                android:gravity="center"/>
+
+            <!-- Message Layout -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Bus selected successfully!"
+                    android:textColor="@android:color/holo_green_dark"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Staff and bus driver have been notified. You will receive confirmation soon."
+                    android:textColor="#666666"
+                    android:textSize="14sp"
+                    android:layout_marginTop="4dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -15,84 +77,112 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- STOP HEADER -->
-        <RelativeLayout
+        <!-- Stop Header -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp"
-            android:background="#F8F9FA"
-            android:padding="12dp">
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="20dp">
 
-            <ImageView
-                android:id="@+id/stopIcon"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_alignParentStart="true"
-                android:layout_centerVertical="true"
-                android:src="@drawable/ic_location"
-                android:tint="#1976D2" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_toEndOf="@id/stopIcon"
-                android:layout_centerVertical="true"
-                android:layout_marginStart="12dp"
-                android:text="Route Stop Details"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="#2C3E50" />
-
-            <ImageButton
-                android:id="@+id/btnDeleteStop"
+            <androidx.cardview.widget.CardView
                 android:layout_width="36dp"
                 android:layout_height="36dp"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_delete"
-                android:tint="#E74C3C"
-                android:contentDescription="Remove Stop" />
-        </RelativeLayout>
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#2196F3">
 
-        <!-- STOP NAME -->
+                <TextView
+                    android:id="@+id/tvStopNumberEdit"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="1"
+                    android:textColor="@android:color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:fontFamily="sans-serif-medium"/>
+            </androidx.cardview.widget.CardView>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Stop"
+                android:textSize="18sp"
+                android:textColor="@color/textPrimary"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
+                android:layout_marginStart="12dp"/>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#FFEBEE">
+
+                <ImageView
+                    android:id="@+id/btnDeleteStop"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/ic_delete"
+                    android:tint="#F44336"
+                    android:padding="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Delete stop"/>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+
+        <!-- Stop Name -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Stop Name"
             android:textSize="13sp"
-            android:textColor="#7F8C8D"
+            android:textColor="#616161"
             android:textStyle="bold"
-            android:layout_marginBottom="4dp" />
+            android:fontFamily="sans-serif-medium"
+            android:layout_marginBottom="8dp"/>
 
-        <EditText
-            android:id="@+id/etStopName"
+        <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Enter stop name"
-            android:textSize="15sp"
-            android:padding="12dp"
-            android:background="@drawable/edittext_bg"
-            android:layout_marginBottom="16dp" />
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeColor="#BDBDBD"
+            app:boxBackgroundColor="#FAFAFA"
+            app:hintTextColor="#9E9E9E"
+            app:endIconMode="clear_text"
+            app:endIconTint="#9E9E9E"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
-        <!-- TIME SECTION -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Arrival Times"
-            android:textSize="13sp"
-            android:textColor="#7F8C8D"
-            android:textStyle="bold"
-            android:layout_marginBottom="8dp" />
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etStopName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapWords"
+                android:textSize="15sp"
+                android:textColor="@color/textPrimary"
+                android:fontFamily="sans-serif"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:maxLines="1"/>
+        </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Time Fields (Morning & Evening) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:weightSum="2"
-            android:layout_marginBottom="16dp">
+            android:layout_marginTop="20dp"
+            android:weightSum="2">
 
-            <!-- MORNING TIME -->
+            <!-- Morning Time -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -103,23 +193,46 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Morning"
-                    android:textSize="12sp"
-                    android:textColor="#95A5A6"
-                    android:layout_marginBottom="4dp" />
+                    android:text="Morning Time"
+                    android:textSize="13sp"
+                    android:textColor="@color/textSecondary"
+                    android:textStyle="bold"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginBottom="8dp"/>
 
-                <EditText
-                    android:id="@+id/etMorningTime"
+                <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="HH:MM"
-                    android:textSize="15sp"
-                    android:padding="12dp"
-                    android:inputType="time"
-                    android:background="@drawable/edittext_bg" />
+                    android:hint="--:--"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    app:startIconDrawable="@drawable/ic_time"
+                    app:startIconTint="#2196F3"
+                    app:boxStrokeWidth="1dp"
+                    app:boxStrokeColor="#BDBDBD"
+                    app:boxBackgroundColor="@color/screen_bg"
+                    app:hintTextColor="#9E9E9E"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etMorningTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="time"
+                        android:textSize="15sp"
+                        android:textColor="@color/textPrimary"
+                        android:fontFamily="sans-serif-medium"
+                        android:focusable="false"
+                        android:clickable="true"
+                        android:paddingTop="16dp"
+                        android:paddingBottom="16dp"
+                        android:maxLines="1"/>
+                </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
 
-            <!-- EVENING TIME -->
+            <!-- Evening Time -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -130,42 +243,138 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Evening"
-                    android:textSize="12sp"
-                    android:textColor="#95A5A6"
-                    android:layout_marginBottom="4dp" />
+                    android:text="Evening Time"
+                    android:textSize="13sp"
+                    android:textColor="@color/textSecondary"
+                    android:textStyle="bold"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginBottom="8dp"/>
 
-                <EditText
-                    android:id="@+id/etEveningTime"
+                <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="HH:MM"
-                    android:textSize="15sp"
-                    android:padding="12dp"
-                    android:inputType="time"
-                    android:background="@drawable/edittext_bg" />
+                    android:hint="--:--"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    app:startIconDrawable="@drawable/ic_time"
+                    app:startIconTint="#FF9800"
+                    app:boxStrokeWidth="1dp"
+                    app:boxStrokeColor="#BDBDBD"
+                    app:boxBackgroundColor="#FAFAFA"
+                    app:hintTextColor="#9E9E9E"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etEveningTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="time"
+                        android:textSize="15sp"
+                        android:textColor="@color/textPrimary"
+                        android:fontFamily="sans-serif-medium"
+                        android:focusable="false"
+                        android:clickable="true"
+                        android:paddingTop="16dp"
+                        android:paddingBottom="16dp"
+                        android:maxLines="1"/>
+                </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
         </LinearLayout>
 
-        <!-- MONTHLY FEE -->
+        <!-- Semester Fee -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Monthly Fee"
+            android:text="Semester Fee (₹)"
             android:textSize="13sp"
-            android:textColor="#7F8C8D"
+            android:textColor="#616161"
             android:textStyle="bold"
-            android:layout_marginBottom="4dp" />
+            android:fontFamily="sans-serif-medium"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp"/>
 
-        <EditText
-            android:id="@+id/etFee"
+        <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Enter monthly fee amount"
-            android:textSize="15sp"
-            android:padding="12dp"
-            android:inputType="numberDecimal"
-            android:background="@drawable/edittext_bg" />
+            android:hint="Enter semester fee"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:startIconDrawable="@drawable/ic_rupee"
+            app:startIconTint="#4CAF50"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeColor="#BDBDBD"
+            app:boxBackgroundColor="#FAFAFA"
+            app:hintTextColor="#9E9E9E"
+            app:prefixTextColor="#4CAF50"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etSemesterFee"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:textSize="15sp"
+                android:textColor="#212121"
+                android:fontFamily="sans-serif-medium"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:maxLines="1"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Latitude & Longitude -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="20dp"
+            android:weightSum="10">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="3.5"
+                android:hint="Lat (Optional)"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etStopLat"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal|numberSigned"
+                    android:textSize="13sp"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="3.5"
+                android:layout_marginStart="8dp"
+                android:hint="Lng (Optional)"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etStopLng"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal|numberSigned"
+                    android:textSize="13sp"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPickLocation"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="3"
+                android:layout_marginStart="8dp"
+                android:text="MAP"
+                android:textSize="10sp"
+                app:icon="@drawable/ic_location"
+                app:iconSize="16dp"
+                app:cornerRadius="8dp"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+        </LinearLayout>
 
     </LinearLayout>
-</androidx.cardview.widget.CardView>
+</com.google.android.material.card.MaterialCardView>

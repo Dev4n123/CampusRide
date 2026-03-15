@@ -8,13 +8,13 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:layout_margin="20dp"
         android:background="@android:color/white"
         android:orientation="vertical"
         android:elevation="8dp">
 
-        <!-- ================= HEADER ================= -->
+        <!-- ===== HEADER ===== -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -34,22 +34,24 @@
 
             <ImageButton
                 android:id="@+id/btnClose"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:background="?attr/selectableItemBackground"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 android:src="@drawable/ic_close"
+                android:padding="8dp"
                 android:contentDescription="Close" />
         </LinearLayout>
 
-        <!-- ================= SUBTITLE ================= -->
+        <!-- ===== SUBTITLE ===== -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Please review the route details and complete the requirements below"
             android:textSize="13sp"
             android:textColor="#666666"
-            android:padding="16dp"
-            android:paddingTop="0dp" />
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="8dp" />
 
         <ScrollView
             android:layout_width="match_parent"
@@ -62,7 +64,7 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <!-- ================= ROUTE CARD ================= -->
+                <!-- ===== ROUTE CARD ===== -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -87,7 +89,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Route 8"
+                                android:text="Route"
                                 android:textColor="@android:color/white"
                                 android:textSize="18sp"
                                 android:textStyle="bold" />
@@ -96,7 +98,7 @@
                                 android:id="@+id/tvSeatsLeft"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="3 seats left"
+                                android:text="seats left"
                                 android:textColor="@android:color/white"
                                 android:background="#1565C0"
                                 android:padding="6dp"
@@ -107,7 +109,7 @@
                             android:id="@+id/tvRouteName"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="West Side Express"
+                            android:text="-"
                             android:textColor="#E3F2FD"
                             android:textSize="14sp"
                             android:layout_marginTop="4dp" />
@@ -116,7 +118,7 @@
                             android:id="@+id/tvRoutePath"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="West Side Terminal → University Campus"
+                            android:text="-"
                             android:textColor="@android:color/white"
                             android:textSize="13sp"
                             android:layout_marginTop="8dp" />
@@ -125,7 +127,7 @@
                             android:id="@+id/tvTiming"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="7:15 AM - 8:45 AM"
+                            android:text="-"
                             android:textColor="@android:color/white"
                             android:textSize="13sp"
                             android:layout_marginTop="6dp" />
@@ -134,14 +136,46 @@
                             android:id="@+id/tvFee"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Monthly Fee: ₹1600"
+                            android:text="-"
                             android:textColor="@android:color/white"
                             android:textSize="13sp"
                             android:layout_marginTop="6dp" />
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp">
+
+                            <TextView
+                                android:id="@+id/tvBusInCharge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="In-Charge: -"
+                                android:textColor="@android:color/white"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                android:layout_alignParentStart="true"
+                                android:layout_toStartOf="@id/tvViewInChargeDetails" />
+
+                            <TextView
+                                android:id="@+id/tvViewInChargeDetails"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentEnd="true"
+                                android:layout_centerVertical="true"
+                                android:text="View Details"
+                                android:textColor="#E3F2FD"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                android:background="?attr/selectableItemBackground"
+                                android:padding="6dp"
+                                android:clickable="true"
+                                android:focusable="true" />
+                        </RelativeLayout>
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- ================= UPLOAD ID ================= -->
+                <!-- ===== UPLOAD ID CARD ===== -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -156,102 +190,219 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
-                    <LinearLayout
-                        android:id="@+id/layoutTakePhoto"
-                        android:layout_width="0dp"
+                <!-- Upload from Gallery -->
+                <LinearLayout
+                    android:id="@+id/layoutUploadGallery"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/rounded_border"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@drawable/ic_upload"
+                        android:tint="#666666" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
+                        android:text="Upload from Gallery"
+                        android:textSize="12sp"
+                        android:textColor="#333333"
                         android:gravity="center"
-                        android:background="@drawable/rounded_border"
-                        android:padding="16dp"
-                        android:layout_marginEnd="8dp"
-                        android:clickable="true"
-                        android:focusable="true">
-
-                        <ImageView
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:src="@drawable/ic_camera"
-                            android:tint="#666666" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Take Photo"
-                            android:textSize="13sp"
-                            android:textColor="#333333"
-                            android:layout_marginTop="8dp" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/layoutUploadGallery"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:gravity="center"
-                        android:background="@drawable/rounded_border"
-                        android:padding="16dp"
-                        android:layout_marginStart="8dp"
-                        android:clickable="true"
-                        android:focusable="true">
-
-                        <ImageView
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:src="@drawable/ic_upload"
-                            android:tint="#666666" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Upload from Gallery"
-                            android:textSize="13sp"
-                            android:textColor="#333333"
-                            android:layout_marginTop="8dp" />
-                    </LinearLayout>
+                        android:layout_marginTop="6dp" />
                 </LinearLayout>
-                <!-- ================= UPLOAD SUCCESS ================= -->
+                </LinearLayout>
+
+                <!-- ===== UPLOAD SUCCESS — no View button, shows thumbnail instead ===== -->
                 <LinearLayout
                     android:id="@+id/layoutUploadSuccess"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:padding="12dp"
+                    android:orientation="vertical"
                     android:layout_marginTop="12dp"
                     android:background="#E8F5E9"
+                    android:padding="12dp"
                     android:visibility="gone">
 
+                    <ProgressBar
+                        android:id="@+id/progressUpload"
+                        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:visibility="gone"/>
+
+                    <TextView
+                        android:id="@+id/tvUploadStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="12sp"
+                        android:textColor="#388E3C"
+                        android:layout_marginTop="4dp"/>
+
+                    <!-- Status row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_check"
+                            android:tint="#2E7D32"
+                            android:layout_marginEnd="8dp" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="ID Card uploaded successfully"
+                            android:textColor="#2E7D32"
+                            android:textStyle="bold"
+                            android:textSize="13sp" />
+
+                        <!-- Re-upload link -->
+                        <TextView
+                            android:id="@+id/btnReupload"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Change"
+                            android:textColor="#1976D2"
+                            android:textStyle="bold"
+                            android:padding="6dp"
+                            android:clickable="true"
+                            android:focusable="true" />
+                    </LinearLayout>
+
+                    <!-- Thumbnail preview -->
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:src="@drawable/ic_check"
-                        android:tint="#2E7D32"
+                        android:id="@+id/ivIdCardPreview"
+                        android:layout_width="match_parent"
+                        android:layout_height="160dp"
+                        android:layout_marginTop="10dp"
+                        android:scaleType="centerCrop"
+                        android:background="#CCCCCC"
+                        android:visibility="gone" />
+
+                </LinearLayout>
+
+                <!-- ===== SELECT STOP ===== -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="10dp">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_location"
+                        android:tint="#1976D2"
                         android:layout_marginEnd="8dp" />
 
                     <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Select Your Pickup Stop *"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:textColor="#000000" />
+                </LinearLayout>
+
+                <!-- Toggle buttons -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+
+                    <Button
+                        android:id="@+id/btnChooseStop"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="ID Card uploaded successfully"
-                        android:textColor="#2E7D32"
+                        android:text="Choose  your  Stops"
+                        android:textSize="11sp"
                         android:textStyle="bold"
-                        android:textSize="13sp" />
+                        android:backgroundTint="#1976D2"
+                        android:textColor="@android:color/white"
+                        android:layout_marginEnd="6dp"
+                        android:minHeight="48dp" />
 
-                    <TextView
-                        android:id="@+id/btnViewId"
-                        android:layout_width="wrap_content"
+                    <Button
+                        android:id="@+id/btnEnterManual"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="View"
-                        android:textColor="#1976D2"
+                        android:layout_weight="1"
+                        android:text="Enter Custom Stop"
+                        android:textSize="11sp"
                         android:textStyle="bold"
-                        android:padding="6dp" />
+                        android:backgroundTint="@android:color/white"
+                        android:textColor="#1976D2"
+                        android:layout_marginStart="6dp"
+                        android:minHeight="48dp"
+                        app:strokeColor="#1976D2"
+                        app:strokeWidth="1dp" />
                 </LinearLayout>
 
+                <!-- Stop list -->
+                <LinearLayout
+                    android:id="@+id/layoutStopsList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="visible">
 
-                <!-- ================= TERMS ================= -->
+                    <TextView
+                        android:id="@+id/tvStopsHint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Loading stops..."
+                        android:textSize="12sp"
+                        android:textColor="#757575"
+                        android:layout_marginBottom="8dp" />
+
+                    <LinearLayout
+                        android:id="@+id/layoutStopItems"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+
+                <!-- Manual entry -->
+                <LinearLayout
+                    android:id="@+id/layoutManualStop"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <EditText
+                        android:id="@+id/etManualStop"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Type your stop name"
+                        android:inputType="textCapWords"
+                        android:background="@drawable/input_bg"
+                        android:padding="12dp"
+                        android:textSize="14sp"
+                        android:textColor="#212121" />
+                </LinearLayout>
+
+                <!-- ===== TERMS ===== -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -264,7 +415,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="• Monthly fee must be paid before the 5th of each month\n\n• Students must carry a valid ID card\n\n• Maintain discipline\n\n• Inform bus in-charge in case of absence"
+                    android:text="• Monthly fee must be paid before the 5th of each month\n\n• Students must carry a valid ID card\n\n• Maintain discipline\n\n• Inform bus driver in case of absence"
                     android:textSize="13sp"
                     android:textColor="#333333"
                     android:padding="12dp" />
@@ -275,7 +426,7 @@
                     android:layout_height="wrap_content"
                     android:text="I have read and accept the terms and conditions" />
 
-                <!-- ================= NOTICE ================= -->
+                <!-- Notice -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -295,7 +446,7 @@
             </LinearLayout>
         </ScrollView>
 
-        <!-- ================= ACTION BUTTONS ================= -->
+        <!-- ===== ACTION BUTTONS ===== -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

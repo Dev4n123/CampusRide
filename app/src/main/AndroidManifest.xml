@@ -1,29 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.example.campusride">
 
     <!-- ================= PERMISSIONS ================= -->
-    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
 
-    <!-- Android 12 and below -->
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
-
-    <!-- Android 13+ -->
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <!-- ===== BUS TRACKING PERMISSIONS ===== -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.SplashActivity">
-        <activity android:name=".ViewImageActivity" />
+        android:theme="@style/Theme.SplashActivity"
+        tools:targetApi="31">
 
-
-        <!-- ================= SPLASH ================= -->
+        <!-- ================= SPLASH (LAUNCHER) ================= -->
         <activity
             android:name=".SplashActivity"
             android:exported="true"
@@ -53,7 +63,7 @@
             android:exported="false" />
 
         <activity
-            android:name=".BusInChargeDashboardActivity"
+            android:name=".DriverDashboardActivity"
             android:exported="false" />
 
         <activity
@@ -65,21 +75,165 @@
             android:name=".PendingListActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".ChangeRequestStatusActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".BusStudentsActivity"
+            android:exported="false" />
+
         <!-- ================= BUS IN-CHARGE FLOWS ================= -->
         <activity
             android:name=".AddBusAndRouteActivity"
             android:exported="false" />
+        <activity android:name=".StudentCurrentTempBusActivity" />
 
         <!-- ================= STUDENT FLOWS ================= -->
         <activity
             android:name=".ConfirmBusSelectionActivity"
             android:exported="false" />
 
-        <!-- ================= OPTIONAL ================= -->
+        <activity
+            android:name=".TemporaryBusSelectionActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".MyBusDetailsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:parentActivityName=".StudentDashboardActivity" />
+
+        <activity
+            android:name=".ApprovalStatusActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:parentActivityName=".StudentDashboardActivity" />
+
+        <!-- ================= COMMON ================= -->
         <activity
             android:name=".MainActivity"
             android:exported="false" />
 
+        <activity android:name=".PaymentHistoryActivity" />
+
+        <activity
+            android:name=".NotificationsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ProfileSettingsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".EditProfileActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".HelpSupportActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ViewImageActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminBusStudentsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".BusStaffActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminNotificationsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminBusTrackingActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminParentControlActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminAssignInChargeActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".InChargeAllStudentsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".InChargeNotificationActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ManageBusesActivity"
+            android:exported="false" />
+
+        <activity android:name=".BusChangeRequestActivity" />
+        <activity android:name=".ChangeRequestsActivity" />
+
+        <activity
+            android:name=".ManageDriversActivity"
+            android:exported="false"
+            android:label="Bus Drivers"
+            android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar" />
+
+        <activity android:name=".TempConfirmBusSelectionActivity" />
+        <activity android:name=".StudentCurrentBusActivity" />
+        <activity android:name=".PaymentActivity" />
+        <activity android:name=".UpiPinActivity" />
+        <activity android:name=".AllRequestsActivity" />
+        <activity android:name=".CancellationHistoryActivity" />
+        <activity android:name=".FeeStatusActivity" />
+
+        <!-- ================= BUS TRACKING ================= -->
+        <activity android:name=".BusTrackingActivity"
+            android:exported="false" />
+        <activity android:name=".BusShareLocationActivity"
+            android:exported="false" />
+
+        <!-- Foreground service for Bus In-Charge GPS sharing -->
+        <service
+            android:name=".BusLocationService"
+            android:foregroundServiceType="location"
+            android:exported="false" />
+        <activity android:name=".DriverRouteActivity" />
+
+        <!-- Add these inside <application> tag in AndroidManifest.xml -->
+
+        <activity android:name=".DriverStudentsActivity" />
+        <activity android:name=".DriverNotificationsActivity" />
+        <activity android:name=".DriverFeeStatusActivity" />
+        <activity android:name=".DriverHelpActivity" />
+
+        <!-- ================= PARENT FLOWS ================= -->
+        <activity android:name=".ParentDashboardActivity" />
+        <activity android:name=".ParentNotificationsActivity" />
+        <activity android:name=".ParentPaymentHistoryActivity" />
+        <activity android:name=".ParentStudentDetailsActivity" />
+        <activity android:name=".ParentBusDetailsActivity" />
+
+
+
+        <!-- ================= FILE PROVIDER ================= -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
     </application>
 
 </manifest>
+
+
+
+

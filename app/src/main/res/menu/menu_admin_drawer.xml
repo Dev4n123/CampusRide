@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- FIRST GROUP -->
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_home"
+            android:title="Dashboard"
+            android:icon="@drawable/ic_dashboard"/>
+        <item
+            android:id="@+id/nav_pending"
+            android:title="Pending Approvals"
+            android:icon="@drawable/ic_pending"/>
+        <item
+            android:id="@+id/nav_reports"
+            android:title="Reports"
+            android:icon="@drawable/ic_report"/>
+        <item
+            android:id="@+id/nav_settings"
+            android:title="Settings"
+            android:icon="@drawable/ic_settings"/>
+    </group>
+
+    <!-- SECOND GROUP -->
+    <item android:title="">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/nav_bus_students"
+                    android:title="Bus Students"
+                    android:icon="@drawable/ic_bus"/>
+                <item
+                    android:id="@+id/nav_approved_students"
+                    android:title="Approved Students"
+                    android:icon="@drawable/ic_people"/>
+                <item
+                    android:id="@+id/nav_student_search"
+                    android:title="Student Search"
+                    android:icon="@drawable/ic_search"/>
+                <item
+                    android:id="@+id/nav_verification"
+                    android:title="Verification Requests"
+                    android:icon="@drawable/ic_verify"/>
+            </group>
+        </menu>
+    </item>
+
+    <!-- LOGOUT (SEPARATE) -->
+    <item android:title="">
+        <menu>
+            <item
+                android:id="@+id/nav_logout"
+                android:title="Logout"
+                android:icon="@drawable/ic_logout"/>
+        </menu>
+    </item>
+
+</menu>

@@ -1,0 +1,217 @@
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:processDebugGoogleServices UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+
+> Task :app:compileDebugJavaWithJavac
+C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:155: error: cannot find symbol
+            typeInfo.setBackgroundResource(R.drawable.bg_type_unselected);
+                                                     ^
+  symbol:   variable bg_type_unselected
+  location: class drawable
+C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:156: error: cannot find symbol
+            findViewById(R.id.tvIconInfo).setVisibility(View.GONE); // using tint instead, simplify just bg string
+                             ^
+  symbol:   variable tvIconInfo
+  location: class id
+C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:157: error: cannot find symbol
+            typeWarning.setBackgroundResource(R.drawable.bg_type_unselected);
+                                                        ^
+  symbol:   variable bg_type_unselected
+  location: class drawable
+C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:158: error: cannot find symbol
+            typeSuccess.setBackgroundResource(R.drawable.bg_type_unselected);
+                                                        ^
+  symbol:   variable bg_type_unselected
+  location: class drawable
+C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:162: error: cannot find symbol
+                typeInfo.setBackgroundResource(R.drawable.bg_type_selected_blue);
+                                                         ^
+  symbol:   variable bg_type_selected_blue
+  location: class drawable
+C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:165: error: cannot find symbol
+                typeWarning.setBackgroundResource(R.drawable.bg_type_selected_blue); // Would be great to tint
+                                                            ^
+  symbol:   variable bg_type_selected_blue
+  location: class drawable
+C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:169: error: cannot find symbol
+                typeSuccess.setBackgroundResource(R.drawable.bg_type_selected_blue);
+                                                            ^
+  symbol:   variable bg_type_selected_blue
+  location: class drawable
+C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:183: error: cannot find symbol
+                        cbAllStudents.isChecked() ? R.drawable.bg_target_selected : R.drawable.bg_target_unselected);
+                                                              ^
+  symbol:   variable bg_target_selected
+  location: class drawable
+C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:183: error: cannot find symbol
+                        cbAllStudents.isChecked() ? R.drawable.bg_target_selected : R.drawable.bg_target_unselected);
+                                                                                              ^
+  symbol:   variable bg_target_unselected
+  location: class drawable
+C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:187: error: cannot find symbol
+                        cbInCharges.isChecked() ? R.drawable.bg_target_selected : R.drawable.bg_target_unselected);
+                                                            ^
+  symbol:   variable bg_target_selected
+  location: class drawable
+C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:187: error: cannot find symbol
+                        cbInCharges.isChecked() ? R.drawable.bg_target_selected : R.drawable.bg_target_unselected);
+                                                                                            ^
+  symbol:   variable bg_target_unselected
+  location: class drawable
+C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:191: error: cannot find symbol
+                        cbSpecificBus.isChecked() ? R.drawable.bg_target_selected : R.drawable.bg_target_unselected);
+                                                              ^
+  symbol:   variable bg_target_selected
+  location: class drawable
+C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:191: error: cannot find symbol
+                        cbSpecificBus.isChecked() ? R.drawable.bg_target_selected : R.drawable.bg_target_unselected);
+                                                                                              ^
+  symbol:   variable bg_target_unselected
+  location: class drawable
+C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:196: error: cannot find symbol
+                        cbIndividual.isChecked() ? R.drawable.bg_target_selected : R.drawable.bg_target_unselected);
+                                                             ^
+  symbol:   variable bg_target_selected
+  location: class drawable
+C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:196: error: cannot find symbol
+                        cbIndividual.isChecked() ? R.drawable.bg_target_selected : R.drawable.bg_target_unselected);
+                                                                                             ^
+  symbol:   variable bg_target_unselected
+  location: class drawable
+C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:201: error: cannot find symbol
+                        cbUnpaid.isChecked() ? R.drawable.bg_target_selected : R.drawable.bg_target_unselected);
+                                                         ^
+  symbol:   variable bg_target_selected
+  location: class drawable
+C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:201: error: cannot find symbol
+                        cbUnpaid.isChecked() ? R.drawable.bg_target_selected : R.drawable.bg_target_unselected);
+                                                                                         ^
+  symbol:   variable bg_target_unselected
+  location: class drawable
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\EditProfileActivity.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+17 errors
+
+> Task :app:compileDebugJavaWithJavac FAILED
+
+[Incubating] Problems report is available at: file:///C:/Users/HP/AndroidStudioProjects/SplashActivity3/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugJavaWithJavac'.
+> Compilation failed; see the compiler output below.
+  C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:155: error: cannot find symbol
+              typeInfo.setBackgroundResource(R.drawable.bg_type_unselected);
+                                                       ^
+    symbol:   variable bg_type_unselected
+    location: class drawable
+  C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:156: error: cannot find symbol
+              findViewById(R.id.tvIconInfo).setVisibility(View.GONE); // using tint instead, simplify just bg string
+                               ^
+    symbol:   variable tvIconInfo
+    location: class id
+  C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:157: error: cannot find symbol
+              typeWarning.setBackgroundResource(R.drawable.bg_type_unselected);
+                                                          ^
+    symbol:   variable bg_type_unselected
+    location: class drawable
+  C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:158: error: cannot find symbol
+              typeSuccess.setBackgroundResource(R.drawable.bg_type_unselected);
+                                                          ^
+    symbol:   variable bg_type_unselected
+    location: class drawable
+  C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:162: error: cannot find symbol
+                  typeInfo.setBackgroundResource(R.drawable.bg_type_selected_blue);
+                                                           ^
+    symbol:   variable bg_type_selected_blue
+    location: class drawable
+  C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:165: error: cannot find symbol
+                  typeWarning.setBackgroundResource(R.drawable.bg_type_selected_blue); // Would be great to tint
+                                                              ^
+    symbol:   variable bg_type_selected_blue
+    location: class drawable
+  C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:169: error: cannot find symbol
+                  typeSuccess.setBackgroundResource(R.drawable.bg_type_selected_blue);
+                                                              ^
+    symbol:   variable bg_type_selected_blue
+    location: class drawable
+  C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:183: error: cannot find symbol
+                          cbAllStudents.isChecked() ? R.drawable.bg_target_selected : R.drawable.bg_target_unselected);
+                                                                ^
+    symbol:   variable bg_target_selected
+    location: class drawable
+  C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:183: error: cannot find symbol
+                          cbAllStudents.isChecked() ? R.drawable.bg_target_selected : R.drawable.bg_target_unselected);
+                                                                                                ^
+    symbol:   variable bg_target_unselected
+    location: class drawable
+  C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:187: error: cannot find symbol
+                          cbInCharges.isChecked() ? R.drawable.bg_target_selected : R.drawable.bg_target_unselected);
+                                                              ^
+    symbol:   variable bg_target_selected
+    location: class drawable
+  C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:187: error: cannot find symbol
+                          cbInCharges.isChecked() ? R.drawable.bg_target_selected : R.drawable.bg_target_unselected);
+                                                                                              ^
+    symbol:   variable bg_target_unselected
+    location: class drawable
+  C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:191: error: cannot find symbol
+                          cbSpecificBus.isChecked() ? R.drawable.bg_target_selected : R.drawable.bg_target_unselected);
+                                                                ^
+    symbol:   variable bg_target_selected
+    location: class drawable
+  C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:191: error: cannot find symbol
+                          cbSpecificBus.isChecked() ? R.drawable.bg_target_selected : R.drawable.bg_target_unselected);
+                                                                                                ^
+    symbol:   variable bg_target_unselected
+    location: class drawable
+  C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:196: error: cannot find symbol
+                          cbIndividual.isChecked() ? R.drawable.bg_target_selected : R.drawable.bg_target_unselected);
+                                                               ^
+    symbol:   variable bg_target_selected
+    location: class drawable
+  C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:196: error: cannot find symbol
+                          cbIndividual.isChecked() ? R.drawable.bg_target_selected : R.drawable.bg_target_unselected);
+                                                                                               ^
+    symbol:   variable bg_target_unselected
+    location: class drawable
+  C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:201: error: cannot find symbol
+                          cbUnpaid.isChecked() ? R.drawable.bg_target_selected : R.drawable.bg_target_unselected);
+                                                           ^
+    symbol:   variable bg_target_selected
+    location: class drawable
+  C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\AdminNotificationsActivity.java:201: error: cannot find symbol
+                          cbUnpaid.isChecked() ? R.drawable.bg_target_selected : R.drawable.bg_target_unselected);
+                                                                                           ^
+    symbol:   variable bg_target_unselected
+    location: class drawable
+  Note: Some input files use or override a deprecated API.
+  Note: Recompile with -Xlint:deprecation for details.
+  Note: C:\Users\HP\AndroidStudioProjects\SplashActivity3\app\src\main\java\com\example\campusride\EditProfileActivity.java uses unchecked or unsafe operations.
+  Note: Recompile with -Xlint:unchecked for details.
+  17 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights.
+
+BUILD FAILED in 8s
+16 actionable tasks: 1 executed, 15 up-to-date

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/layoutStopItem"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="12dp"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/input_bg"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- Selection dot -->
+    <View
+        android:id="@+id/viewDot"
+        android:layout_width="12dp"
+        android:layout_height="12dp"
+        android:background="@drawable/circle_blue"
+        android:layout_marginEnd="12dp" />
+
+    <!-- Stop info -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvStopName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Stop Name"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#212121" />
+
+        <TextView
+            android:id="@+id/tvStopTiming"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Morning: 08:30 AM • Evening: 05:10 PM"
+            android:textSize="11sp"
+            android:textColor="#757575"
+            android:layout_marginTop="2dp" />
+
+        <TextView
+            android:id="@+id/tvStopFee"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Fee: ₹1200"
+            android:textSize="11sp"
+            android:textColor="#1976D2"
+            android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+    <!-- Selected tick — hidden by default -->
+    <ImageView
+        android:id="@+id/ivSelected"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:src="@drawable/ic_check"
+        android:tint="#1976D2"
+        android:visibility="gone" />
+
+</LinearLayout>

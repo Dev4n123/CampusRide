@@ -11,38 +11,40 @@ import android.widget.Toast;
 
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.firebase.firestore.FirebaseFirestore;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class SubmissionAdapter extends RecyclerView.Adapter<SubmissionAdapter.VH> {
 
     public static final int MODE_STAFF = 1;
-    public static final int MODE_INCHARGE = 2;
+    public static final int MODE_DRIVER = 2;
 
     Context context;
     List<Submission> list;
-    DatabaseHelper db;
+    FirebaseFirestore db;
     int mode;
 
-    // EXISTING CONSTRUCTOR (DO NOT REMOVE)
+    // DEFAULT (STAFF)
     public SubmissionAdapter(Context context, List<Submission> list) {
         this.context = context;
         this.list = list;
-        this.mode = MODE_STAFF; // default
-        db = new DatabaseHelper(context);
+        this.mode = MODE_STAFF;
+        this.db = FirebaseFirestore.getInstance();
     }
 
-    // NEW ROLE-AWARE CONSTRUCTOR
+    // ROLE AWARE
     public SubmissionAdapter(Context context, List<Submission> list, int mode) {
         this.context = context;
         this.list = list;
         this.mode = mode;
-        db = new DatabaseHelper(context);
+        this.db = FirebaseFirestore.getInstance();
     }
 
     static class VH extends RecyclerView.ViewHolder {
 
-        TextView tvRoute, tvBus, tvSector, tvRoutePoints, tvIncharge;
+        TextView tvRoute, tvBus, tvSector, tvRoutePoints, tvDriver;
         LinearLayout layoutStops;
         Button btnApprove, btnReject, btnRequestChange;
 
@@ -52,7 +54,7 @@ public class SubmissionAdapter extends RecyclerView.Adapter<SubmissionAdapter.VH
             tvBus = v.findViewById(R.id.tvBus);
             tvSector = v.findViewById(R.id.tvSector);
             tvRoutePoints = v.findViewById(R.id.tvRoutePoints);
-            tvIncharge = v.findViewById(R.id.tvIncharge);
+            tvDriver = v.findViewById(R.id.tvDriver);
             layoutStops = v.findViewById(R.id.layoutStops);
 
             btnApprove = v.findViewById(R.id.btnApprove);
@@ -65,8 +67,7 @@ public class SubmissionAdapter extends RecyclerView.Adapter<SubmissionAdapter.VH
     public VH onCreateViewHolder(ViewGroup parent, int viewType) {
         return new VH(
                 LayoutInflater.from(context)
-                        .inflate(R.layout.item_dashboard_stat_pending, parent, false)
-        );
+                        .inflate(R.layout.item_dashboard_stat_pending, parent, false));
     }
 
     @Override
@@ -78,61 +79,69 @@ public class SubmissionAdapter extends RecyclerView.Adapter<SubmissionAdapter.VH
         h.tvBus.setText("Bus: " + s.busNumber);
         h.tvSector.setText("Sector: " + s.sector);
         h.tvRoutePoints.setText(s.startPoint + " → " + s.endPoint);
-        h.tvIncharge.setText(
-                "In-charge: " + s.inchargeName + " (" + s.inchargeContact + ")"
-        );
+        h.tvDriver.setText(
+                "Driver: " + s.driverName + " (" + s.driverContact + ")");
 
-        // ================= STOPS (SAFE) =================
+        // ---------- STOPS ----------
         h.layoutStops.removeAllViews();
 
-        if (s.stops == null) {
+        if (s.stops == null)
             s.stops = new ArrayList<>();
-        }
 
         if (s.stops.isEmpty()) {
             TextView tv = new TextView(context);
             tv.setText("• No stops added");
-            tv.setPadding(8, 4, 8, 4);
             h.layoutStops.addView(tv);
         } else {
             for (String stop : s.stops) {
                 TextView tv = new TextView(context);
                 tv.setText("• " + stop);
-                tv.setPadding(8, 4, 8, 4);
                 h.layoutStops.addView(tv);
             }
         }
 
-        // ================= ROLE-BASED ACTIONS =================
+        // ---------- ROLE BASED ----------
         if (mode == MODE_STAFF) {
 
             h.btnApprove.setVisibility(View.VISIBLE);
             h.btnReject.setVisibility(View.VISIBLE);
             h.btnRequestChange.setVisibility(View.VISIBLE);
 
+            // ✅ APPROVE
             h.btnApprove.setOnClickListener(v -> {
-                db.approveRequest(s.requestId);
-                Toast.makeText(context, "Approved", Toast.LENGTH_SHORT).show();
-                list.remove(position);
-                notifyItemRemoved(position);
+                db.collection("routes")
+                        .document(s.requestId) // 🔥 STRING ID
+                        .update("status", "APPROVED")
+                        .addOnSuccessListener(unused -> {
+                            Toast.makeText(context, "Approved", Toast.LENGTH_SHORT).show();
+                            list.remove(h.getAdapterPosition());
+                            notifyItemRemoved(h.getAdapterPosition());
+                        });
             });
 
+            // ❌ REJECT
             h.btnReject.setOnClickListener(v -> {
-                db.rejectRequest(s.requestId);
-                Toast.makeText(context, "Rejected", Toast.LENGTH_SHORT).show();
-                list.remove(position);
-                notifyItemRemoved(position);
+                db.collection("routes")
+                        .document(s.requestId)
+                        .update("status", "REJECTED")
+                        .addOnSuccessListener(unused -> {
+                            Toast.makeText(context, "Rejected", Toast.LENGTH_SHORT).show();
+                            list.remove(h.getAdapterPosition());
+                            notifyItemRemoved(h.getAdapterPosition());
+                        });
             });
 
+            // 🔁 REQUEST CHANGE
             h.btnRequestChange.setOnClickListener(v -> {
-                db.requestChange(s.requestId);
-                Toast.makeText(context, "Change requested", Toast.LENGTH_SHORT).show();
-                list.remove(position);
-                notifyItemRemoved(position);
+                db.collection("routes")
+                        .document(s.requestId)
+                        .update("change_requested", true)
+                        .addOnSuccessListener(
+                                unused -> Toast.makeText(context, "Change requested", Toast.LENGTH_SHORT).show());
             });
 
         } else {
-            // BUS IN-CHARGE → VIEW ONLY
+            // DRIVER → VIEW ONLY
             h.btnApprove.setVisibility(View.GONE);
             h.btnReject.setVisibility(View.GONE);
             h.btnRequestChange.setVisibility(View.GONE);

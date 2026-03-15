@@ -1,11 +1,10 @@
 package com.example.campusride;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
-import android.os.Handler;
-import android.view.animation.Animation;
-import android.view.animation.AnimationUtils;
-import android.widget.ImageView;
+import android.widget.VideoView;
+import android.media.MediaPlayer;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -16,17 +15,30 @@ public class SplashActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
 
-        ImageView logo = findViewById(R.id.logo);
+        VideoView videoView = findViewById(R.id.splashVideoView);
 
+        // Path to the video file in res/raw/splash_video
+        String videoPath = "android.resource://" + getPackageName() + "/" + R.raw.splash_video;
+        Uri uri = Uri.parse(videoPath);
+        videoView.setVideoURI(uri);
 
-        Animation animation = AnimationUtils.loadAnimation(this, R.anim.splash_anim);
-        logo.startAnimation(animation);
+        // Start playing the video
+        videoView.setOnPreparedListener(mp -> {
+            mp.setLooping(false);
+            videoView.start();
+        });
 
-
-        new Handler().postDelayed(() -> {
+        // Transition to LoginActivity when the video finishes
+        videoView.setOnCompletionListener(mp -> {
             startActivity(new Intent(SplashActivity.this, LoginActivity.class));
-
             finish();
-        }, 2000); // 2 seconds splash
+        });
+
+        // Error handling: if video fails to load, go to Login immediately
+        videoView.setOnErrorListener((mp, what, extra) -> {
+            startActivity(new Intent(SplashActivity.this, LoginActivity.class));
+            finish();
+            return true;
+        });
     }
 }

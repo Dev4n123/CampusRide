@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#4CAF50"
+    android:paddingTop="40dp"
+    android:paddingBottom="60dp"
+    android:gravity="center">
+
+    <!-- White circle with green tick — animates in -->
+    <LinearLayout
+        android:id="@+id/circleCheck"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:background="@drawable/circle_white"
+        android:gravity="center"
+        android:layout_marginBottom="24dp">
+
+        <ImageView
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:src="@drawable/ic_check_circle"
+            android:tint="#4CAF50"
+            android:contentDescription="Success" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Payment Successful!"
+        android:textColor="@android:color/white"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:id="@+id/tvSuccessAmount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="#E8F5E9"
+        android:textSize="16sp"
+        android:layout_marginBottom="12dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Your next payment date has been updated"
+        android:textColor="#C8E6C9"
+        android:textSize="13sp" />
+
+</LinearLayout>

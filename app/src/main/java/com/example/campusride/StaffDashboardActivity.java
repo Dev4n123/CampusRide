@@ -1,11 +1,11 @@
 package com.example.campusride;
 
 import android.content.Intent;
-import android.database.Cursor;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
@@ -13,236 +13,254 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
+
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class StaffDashboardActivity extends AppCompatActivity {
 
-    // ================= DRAWER =================
-    DrawerLayout drawerLayout;
+        DrawerLayout drawerLayout;
 
-    // ================= DASHBOARD COUNTS =================
-    TextView tvTotalRequests, tvPending, tvApproved, tvInCharges, tvViewAll;
+        TextView tvTotalRequests, tvPending, tvApproved, tvDrivers, tvViewAll;
+        TextView tvStaffName, tvStaffEmail;
 
-    // ================= STAFF HEADER =================
-    TextView tvStaffName, tvStaffEmail;
+        RecyclerView rvPendingApprovals;
+        CardView cardPending;
 
-    // ================= LIST =================
-    RecyclerView rvPendingApprovals;
-    CardView cardPending;
+        LinearLayout navDashboard, navPendingApprovals, navReports,
+                        navSettings, navBusStudents, navApprovedStudents,
+                        navStudentSearch, navVerificationRequests, navLogout;
 
-    // ================= NAV ITEMS =================
-    LinearLayout navDashboard;
-    LinearLayout navPendingApprovals;
-    LinearLayout navReports;
-    LinearLayout navSettings;
-    LinearLayout navBusStudents;
-    LinearLayout navApprovedStudents;
-    LinearLayout navStudentSearch;
-    LinearLayout navVerificationRequests;
-    LinearLayout navLogout;
+        FirebaseFirestore db;
 
-    DatabaseHelper db;
+        @Override
+        protected void onCreate(Bundle savedInstanceState) {
+                super.onCreate(savedInstanceState);
+                setContentView(R.layout.activity_staff_dashboard);
 
-    // =====================================================
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_staff_dashboard);
+                db = FirebaseFirestore.getInstance();
 
-        db = new DatabaseHelper(this);
-
-        bindViews();
-        loadStaffProfile();
-        loadDashboard();
-        setupClicks();
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        loadDashboard();
-    }
-
-    // =====================================================
-    // VIEW BINDING
-    // =====================================================
-    private void bindViews() {
-
-        drawerLayout = findViewById(R.id.drawer_layout);
-
-        // Dashboard counters
-        tvTotalRequests = findViewById(R.id.tv_total_requests);
-        tvPending = findViewById(R.id.tv_pending);
-        tvApproved = findViewById(R.id.tv_approved);
-        tvInCharges = findViewById(R.id.tv_in_charges);
-        tvViewAll = findViewById(R.id.tv_view_all);
-
-        // Staff header
-        tvStaffName = findViewById(R.id.tv_staff_name);
-        tvStaffEmail = findViewById(R.id.tv_staff_email);
-
-        // List
-        rvPendingApprovals = findViewById(R.id.rv_pending_approvals);
-        cardPending = findViewById(R.id.card_pending);
-
-        // Navigation items
-        navDashboard = findViewById(R.id.nav_dashboard);
-        navPendingApprovals = findViewById(R.id.nav_pending_approvals);
-        navReports = findViewById(R.id.nav_reports);
-        navSettings = findViewById(R.id.nav_settings);
-        navBusStudents = findViewById(R.id.nav_bus_students);
-        navApprovedStudents = findViewById(R.id.nav_approved_students);
-        navStudentSearch = findViewById(R.id.nav_student_search);
-        navVerificationRequests = findViewById(R.id.nav_verification_requests);
-        navLogout = findViewById(R.id.nav_logout);
-    }
-
-    // =====================================================
-    // DYNAMIC STAFF PROFILE
-    // =====================================================
-    private void loadStaffProfile() {
-
-        Intent intent = getIntent();
-
-        String name = intent.getStringExtra("staff_name");
-        String email = intent.getStringExtra("staff_email");
-
-        if (tvStaffName != null) {
-            tvStaffName.setText(
-                    name != null && !name.isEmpty() ? name : "Staff Member"
-            );
+                bindViews();
+                loadStaffProfile();
+                loadDashboard();
+                setupClicks();
         }
 
-        if (tvStaffEmail != null) {
-            tvStaffEmail.setText(
-                    email != null && !email.isEmpty() ? email : ""
-            );
-        }
-    }
-
-    // =====================================================
-    // DASHBOARD DATA
-    // =====================================================
-    private void loadDashboard() {
-
-        tvTotalRequests.setText(String.valueOf(db.getTotalRequestsCount()));
-        tvPending.setText(String.valueOf(db.getPendingCount()));
-        tvApproved.setText(String.valueOf(db.getApprovedCount()));
-        tvInCharges.setText(String.valueOf(db.getDistinctInchargeCount()));
-
-        List<Submission> list = new ArrayList<>();
-        Cursor c = db.getPendingRequests();
-
-        if (c != null) {
-            while (c.moveToNext()) {
-
-                Submission s = new Submission();
-                s.requestId = c.getInt(c.getColumnIndexOrThrow("request_id"));
-                s.routeName = c.getString(c.getColumnIndexOrThrow("route_name"));
-                s.busNumber = c.getString(c.getColumnIndexOrThrow("bus_number"));
-                s.sector = c.getString(c.getColumnIndexOrThrow("sector"));
-                s.startPoint = c.getString(c.getColumnIndexOrThrow("start_point"));
-                s.endPoint = c.getString(c.getColumnIndexOrThrow("end_point"));
-                s.inchargeName = c.getString(c.getColumnIndexOrThrow("incharge_name"));
-                s.inchargeContact = c.getString(c.getColumnIndexOrThrow("incharge_contact"));
-
-                s.stops = db.getStopsByRequest(s.requestId);
-                list.add(s);
-            }
-            c.close();
+        @Override
+        protected void onResume() {
+                super.onResume();
+                loadDashboard();
         }
 
-        rvPendingApprovals.setLayoutManager(new LinearLayoutManager(this));
-        rvPendingApprovals.setAdapter(
-                new SubmissionAdapter(this, list, SubmissionAdapter.MODE_STAFF)
-        );
-    }
+        // =====================================================
+        // VIEW BINDING
+        // =====================================================
+        private void bindViews() {
 
-    // =====================================================
-    // CLICK HANDLERS (FIXED)
-    // =====================================================
-    private void setupClicks() {
+                drawerLayout = findViewById(R.id.drawer_layout);
 
-        View menu = findViewById(R.id.iv_menu);
-        if (menu != null) {
-            menu.setOnClickListener(v ->
-                    drawerLayout.openDrawer(android.view.Gravity.START)
-            );
+                tvTotalRequests = findViewById(R.id.tv_total_requests);
+                tvPending = findViewById(R.id.tv_pending);
+                tvApproved = findViewById(R.id.tv_approved);
+                tvDrivers = findViewById(R.id.tv_drivers);
+                tvViewAll = findViewById(R.id.tv_view_all);
+
+                tvStaffName = findViewById(R.id.tv_staff_name);
+                tvStaffEmail = findViewById(R.id.tv_staff_email);
+
+                rvPendingApprovals = findViewById(R.id.rv_pending_approvals);
+                rvPendingApprovals.setLayoutManager(new LinearLayoutManager(this));
+
+                cardPending = findViewById(R.id.card_pending);
+
+                navDashboard = findViewById(R.id.nav_dashboard);
+                navPendingApprovals = findViewById(R.id.nav_pending_approvals);
+                navReports = findViewById(R.id.nav_reports);
+                navSettings = findViewById(R.id.nav_settings);
+                navBusStudents = findViewById(R.id.nav_bus_students);
+                navApprovedStudents = findViewById(R.id.nav_approved_students);
+                navStudentSearch = findViewById(R.id.nav_student_search);
+                navVerificationRequests = findViewById(R.id.nav_verification_requests);
+                navLogout = findViewById(R.id.nav_logout);
         }
 
-        if (navDashboard != null) {
-            navDashboard.setOnClickListener(v ->
-                    drawerLayout.closeDrawers()
-            );
+        // =====================================================
+        // STAFF PROFILE
+        // =====================================================
+        private void loadStaffProfile() {
+
+                Intent i = getIntent();
+
+                String name = i.getStringExtra("staff_name");
+                String email = i.getStringExtra("staff_email");
+
+                tvStaffName.setText(
+                                name != null && !name.isEmpty() ? name : "Staff Member");
+
+                tvStaffEmail.setText(
+                                email != null && !email.isEmpty() ? email : "");
         }
 
-        if (navPendingApprovals != null) {
-            navPendingApprovals.setOnClickListener(v -> {
-                startActivity(new Intent(this, PendingListActivity.class));
-                drawerLayout.closeDrawers();
-            });
+        // =====================================================
+        // LOAD DASHBOARD DATA (FIRESTORE)
+        // =====================================================
+        private void loadDashboard() {
+
+                // TOTAL
+                db.collection("routes").get()
+                                .addOnSuccessListener(s -> tvTotalRequests.setText(String.valueOf(s.size())));
+
+                // PENDING
+                db.collection("routes")
+                                .whereEqualTo("status", "PENDING")
+                                .get()
+                                .addOnSuccessListener(s -> tvPending.setText(String.valueOf(s.size())));
+
+                // APPROVED
+                db.collection("routes")
+                                .whereEqualTo("status", "APPROVED")
+                                .get()
+                                .addOnSuccessListener(s -> tvApproved.setText(String.valueOf(s.size())));
+
+                // DISTINCT INCHARGES
+                db.collection("routes")
+                                .whereEqualTo("status", "APPROVED")
+                                .get()
+                                .addOnSuccessListener(snapshot -> {
+
+                                        Set<Long> set = new HashSet<>();
+                                        for (var d : snapshot.getDocuments()) {
+                                                Long id = d.getLong("driver_id");
+                                                if (id == null)
+                                                        id = d.getLong("incharge_id");
+                                                if (id != null)
+                                                        set.add(id);
+                                        }
+                                        tvDrivers.setText(String.valueOf(set.size()));
+                                });
+
+                // PENDING LIST
+                loadPendingRoutes();
         }
 
-        if (navReports != null) {
-            navReports.setOnClickListener(v -> {
-                startActivity(new Intent(this, ReportsActivity.class));
-                drawerLayout.closeDrawers();
-            });
+        // =====================================================
+        // LOAD PENDING ROUTES + STOPS
+        // =====================================================
+        private void loadPendingRoutes() {
+                if (rvPendingApprovals == null)
+                        return;
+
+                db.collection("routes")
+                                .whereEqualTo("status", "PENDING")
+                                .get()
+                                .addOnSuccessListener(snapshot -> {
+                                        List<Submission> list = new ArrayList<>();
+                                        if (snapshot.isEmpty()) {
+                                                rvPendingApprovals.setAdapter(new SubmissionAdapter(this, list,
+                                                                SubmissionAdapter.MODE_STAFF));
+                                                return;
+                                        }
+
+                                        for (DocumentSnapshot doc : snapshot.getDocuments()) {
+                                                Submission s = new Submission();
+                                                s.requestId = doc.getId();
+                                                s.routeName = doc.getString("route_name");
+                                                s.busNumber = doc.getString("bus_number");
+                                                s.sector = doc.getString("sector");
+                                                s.startPoint = doc.getString("start_point");
+                                                s.endPoint = doc.getString("end_point");
+
+                                                String driverName = doc.getString("driver_name");
+                                                if (driverName == null)
+                                                        driverName = doc.getString("incharge_name");
+                                                s.driverName = driverName;
+
+                                                String driverContact = doc.getString("driver_contact");
+                                                if (driverContact == null)
+                                                        driverContact = doc.getString("incharge_contact");
+                                                s.driverContact = driverContact;
+
+                                                s.stops = new ArrayList<>();
+                                                list.add(s);
+
+                                                // Load stops subcollection for this route
+                                                db.collection("routes").document(doc.getId()).collection("stops")
+                                                                .get()
+                                                                .addOnSuccessListener(stopSnap -> {
+                                                                        for (DocumentSnapshot st : stopSnap
+                                                                                        .getDocuments()) {
+                                                                                String name = st.getString("stop_name");
+                                                                                if (name == null)
+                                                                                        continue;
+
+                                                                                Object feeObj = st.get("semester_fee");
+                                                                                if (feeObj == null)
+                                                                                        feeObj = st.get("fee");
+                                                                                String feeStr = (feeObj != null)
+                                                                                                ? "₹" + feeObj
+                                                                                                : "-";
+
+                                                                                s.stops.add(name + " | " + st.getString(
+                                                                                                "morning_time") + " - "
+                                                                                                + st.getString("evening_time")
+                                                                                                + " | " + feeStr);
+                                                                        }
+                                                                        // Refresh the whole list once stops for ANY
+                                                                        // route return
+                                                                        if (rvPendingApprovals.getAdapter() == null) {
+                                                                                rvPendingApprovals.setAdapter(
+                                                                                                new SubmissionAdapter(
+                                                                                                                this,
+                                                                                                                list,
+                                                                                                                SubmissionAdapter.MODE_STAFF));
+                                                                        } else {
+                                                                                rvPendingApprovals.getAdapter()
+                                                                                                .notifyDataSetChanged();
+                                                                        }
+                                                                });
+                                        }
+                                })
+                                .addOnFailureListener(e -> {
+                                        Toast.makeText(this, "Failed to load routes: " + e.getMessage(),
+                                                        Toast.LENGTH_SHORT).show();
+                                });
         }
 
-        if (navSettings != null) {
-            navSettings.setOnClickListener(v -> {
-                startActivity(new Intent(this, SettingsActivity.class));
-                drawerLayout.closeDrawers();
-            });
-        }
+        // =====================================================
+        // NAVIGATION
+        // =====================================================
+        private void setupClicks() {
 
-        if (navBusStudents != null) {
-            navBusStudents.setOnClickListener(v -> {
-                startActivity(new Intent(this, BusStudentsActivity.class));
-                drawerLayout.closeDrawers();
-            });
-        }
+                View menu = findViewById(R.id.iv_menu);
+                if (menu != null)
+                        menu.setOnClickListener(v -> drawerLayout.openDrawer(android.view.Gravity.START));
 
-        if (navApprovedStudents != null) {
-            navApprovedStudents.setOnClickListener(v -> {
-                startActivity(new Intent(this, ApprovedStudentsActivity.class));
-                drawerLayout.closeDrawers();
-            });
-        }
+                navPendingApprovals.setOnClickListener(v -> startActivity(new Intent(this, PendingListActivity.class)));
 
-        if (navStudentSearch != null) {
-            navStudentSearch.setOnClickListener(v -> {
-                startActivity(new Intent(this, StudentSearchActivity.class));
-                drawerLayout.closeDrawers();
-            });
-        }
+                navReports.setOnClickListener(v -> startActivity(new Intent(this, ReportsActivity.class)));
 
-        if (navVerificationRequests != null) {
-            navVerificationRequests.setOnClickListener(v -> {
-                startActivity(new Intent(this, VerificationRequestsActivity.class));
-                drawerLayout.closeDrawers();
-            });
-        }
+                navSettings.setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)));
 
-        if (cardPending != null) {
-            cardPending.setOnClickListener(v ->
-                    startActivity(new Intent(this, PendingListActivity.class))
-            );
-        }
+                navBusStudents.setOnClickListener(v -> startActivity(new Intent(this, BusStudentsActivity.class)));
 
-        if (tvViewAll != null) {
-            tvViewAll.setOnClickListener(v ->
-                    startActivity(new Intent(this, PendingListActivity.class))
-            );
-        }
+                navApprovedStudents.setOnClickListener(
+                                v -> startActivity(new Intent(this, ApprovedStudentsActivity.class)));
 
-        if (navLogout != null) {
-            navLogout.setOnClickListener(v -> {
-                startActivity(new Intent(this, LoginActivity.class));
-                finish();
-            });
+                navVerificationRequests.setOnClickListener(
+                                v -> startActivity(new Intent(this, VerificationRequestsActivity.class)));
+
+                cardPending.setOnClickListener(v -> startActivity(new Intent(this, PendingListActivity.class)));
+
+                tvViewAll.setOnClickListener(v -> startActivity(new Intent(this, PendingListActivity.class)));
+
+                navLogout.setOnClickListener(v -> {
+                        startActivity(new Intent(this, LoginActivity.class));
+                        finish();
+                });
         }
-    }
 }

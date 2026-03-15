@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Screen background -->
+    <color name="screen_bg">#121212</color>
+
+    <!-- Card background -->
+    <color name="card_bg">#1E1E1E</color>
+    <color name="iconDefault">#BBBBBB</color>
+    <!-- Text -->
+    <color name="textPrimary">#FFFFFF</color>
+    <color name="textSecondary">#B0B0B0</color>
+    <color name="textTertiary">#757575</color>
+
+    <!-- Stat card background -->
+    <color name="stat_card_bg">#2C2C2C</color>
+
+    <!-- Background Colors -->
+    <color name="background_color">#121212</color>
+    <color name="surface_color">#1E1E1E</color>
+    
+    <!-- Navigation Drawer Colors -->
+    <color name="selected_item_bg">#2C2C2C</color>
+    <color name="item_text_color">#FFFFFF</color>
+    <color name="icon_color">#B0B0B0</color>
+
+    <color name="white_to_dark">#1E1E1E</color>
+    <color name="light_grey_to_dark">#2C2C2C</color>
+
+    <!-- Aliases for backward compatibility -->
+    <color name="text_primary">@color/textPrimary</color>
+    <color name="text_secondary">@color/textSecondary</color>
+    <color name="text_tertiary">@color/textTertiary</color>
+</resources>

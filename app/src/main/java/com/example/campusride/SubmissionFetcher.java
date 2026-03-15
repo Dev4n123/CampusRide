@@ -1,40 +1,54 @@
 package com.example.campusride;
 
-import android.database.Cursor;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class SubmissionFetcher {
 
-    public static List<Submission> fetch(DatabaseHelper db, String status) {
+    public interface Callback {
+        void onResult(List<Submission> list);
+    }
 
-        List<Submission> list = new ArrayList<>();
+    // =====================================================
+    // FETCH ROUTE SUBMISSIONS FROM FIRESTORE
+    // =====================================================
+    public static void fetch(String status, Callback callback) {
 
-        Cursor c = db.getReadableDatabase().rawQuery(
-                "SELECT * FROM route_requests WHERE status=? ORDER BY request_id DESC",
-                new String[]{status}
-        );
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
 
-        while (c.moveToNext()) {
+        db.collection("routes")
+                .whereEqualTo("status", status)
+                .get()
+                .addOnSuccessListener(snapshot -> {
 
-            Submission s = new Submission();
-            s.requestId = c.getInt(c.getColumnIndexOrThrow("request_id"));
-            s.busNumber = c.getString(c.getColumnIndexOrThrow("bus_number"));
-            s.routeName = c.getString(c.getColumnIndexOrThrow("route_name"));
-            s.sector = c.getString(c.getColumnIndexOrThrow("sector"));
-            s.startPoint = c.getString(c.getColumnIndexOrThrow("start_point"));
-            s.endPoint = c.getString(c.getColumnIndexOrThrow("end_point"));
-            s.inchargeName = c.getString(c.getColumnIndexOrThrow("incharge_name"));
-            s.inchargeContact = c.getString(c.getColumnIndexOrThrow("incharge_contact"));
+                    List<Submission> list = new ArrayList<>();
 
-            // 🔥 FETCH STOPS
-            s.stops = db.getStopsByRequest(s.requestId);
+                    for (var doc : snapshot.getDocuments()) {
 
-            list.add(s);
-        }
+                        Submission s = new Submission();
 
-        c.close();
-        return list;
+                        // 🔑 Firestore ID (STRING)
+                        s.requestId = doc.getId();
+
+                        s.busNumber = doc.getString("bus_number");
+                        s.routeName = doc.getString("route_name");
+                        s.sector = doc.getString("sector");
+                        s.startPoint = doc.getString("start_point");
+                        s.endPoint = doc.getString("end_point");
+                        s.driverName = doc.getString("driver_name");
+                        if (s.driverName == null)
+                            s.driverName = doc.getString("incharge_name");
+                        s.driverContact = doc.getString("driver_contact");
+                        if (s.driverContact == null)
+                            s.driverContact = doc.getString("incharge_contact");
+                        s.status = doc.getString("status");
+
+                        list.add(s);
+                    }
+
+                    callback.onResult(list);
+                });
     }
 }

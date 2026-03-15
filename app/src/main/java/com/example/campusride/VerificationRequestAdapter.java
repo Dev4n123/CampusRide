@@ -2,7 +2,6 @@ package com.example.campusride;
 
 import android.content.Context;
 import android.content.Intent;
-import android.database.Cursor;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,17 +11,24 @@ import android.widget.Toast;
 
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
+
 public class VerificationRequestAdapter
         extends RecyclerView.Adapter<VerificationRequestAdapter.VH> {
 
     Context context;
-    Cursor cursor;
-    DatabaseHelper db;
+    List<VerificationRequestModel> list;
+    FirebaseFirestore db;
 
-    public VerificationRequestAdapter(Context context, Cursor cursor) {
+    public VerificationRequestAdapter(Context context,
+                                      List<VerificationRequestModel> list) {
         this.context = context;
-        this.cursor = cursor;
-        this.db = new DatabaseHelper(context);
+        this.list = list;
+        this.db = FirebaseFirestore.getInstance();
     }
 
     @Override
@@ -34,47 +40,64 @@ public class VerificationRequestAdapter
 
     @Override
     public void onBindViewHolder(VH h, int position) {
-        cursor.moveToPosition(position);
 
-        // ✅ CORRECT COLUMN MAPPING
-        int rowId     = cursor.getInt(0); // sbr.id
-        int studentId = cursor.getInt(1); // student_id
-        int requestId = cursor.getInt(2); // request_id
+        VerificationRequestModel r = list.get(position);
 
-        String name   = cursor.getString(3);
-        String regNo  = cursor.getString(4);
-        String phone  = cursor.getString(5);
-        String bus    = cursor.getString(6) + " - " + cursor.getString(7);
-        String idCard = cursor.getString(8);
-
-        h.tvName.setText(name);
-        h.tvReg.setText(regNo);
-        h.tvPhone.setText(phone);
-        h.tvBus.setText(bus);
+        h.tvName.setText(r.name);
+        h.tvReg.setText(r.regNo);
+        h.tvPhone.setText(r.phone);
+        h.tvBus.setText(r.bus);
 
         // 👁️ VIEW ID CARD
         h.btnViewId.setOnClickListener(v -> {
             Intent i = new Intent(context, ViewImageActivity.class);
-            i.putExtra("path", idCard);
+            i.putExtra("path", r.idCard);
             context.startActivity(i);
         });
 
-        // ✅ APPROVE REQUEST
+        // ✅ APPROVE
         h.btnApprove.setOnClickListener(v -> {
-            db.approveStudentBusRequest(rowId, studentId, requestId);
-            Toast.makeText(context, "Student Approved", Toast.LENGTH_SHORT).show();
+
+            // 1️⃣ Update request status
+            db.collection("bus_requests")
+                    .document(r.requestId)
+                    .update("status", "APPROVED");
+
+            // 2️⃣ Assign student to bus
+            Map<String, Object> assign = new HashMap<>();
+            assign.put("student_id", r.studentId);
+            assign.put("route_id", r.routeId);
+
+            db.collection("bus_assignments")
+                    .add(assign)
+                    .addOnSuccessListener(doc -> {
+                        list.remove(position);
+                        notifyItemRemoved(position);
+                        Toast.makeText(context,
+                                "Student Approved",
+                                Toast.LENGTH_SHORT).show();
+                    });
         });
 
-        // ❌ REJECT REQUEST
+        // ❌ REJECT
         h.btnReject.setOnClickListener(v -> {
-            db.rejectStudentBusRequest(rowId);
-            Toast.makeText(context, "Request Rejected", Toast.LENGTH_SHORT).show();
+
+            db.collection("bus_requests")
+                    .document(r.requestId)
+                    .update("status", "REJECTED")
+                    .addOnSuccessListener(unused -> {
+                        list.remove(position);
+                        notifyItemRemoved(position);
+                        Toast.makeText(context,
+                                "Request Rejected",
+                                Toast.LENGTH_SHORT).show();
+                    });
         });
     }
 
     @Override
     public int getItemCount() {
-        return cursor == null ? 0 : cursor.getCount();
+        return list.size();
     }
 
     static class VH extends RecyclerView.ViewHolder {

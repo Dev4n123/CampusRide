@@ -1,6 +1,7 @@
 package com.example.campusride;
 
 import android.content.Context;
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,35 +12,57 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
 
-public class BusStudentAdapter
-        extends RecyclerView.Adapter<BusStudentAdapter.VH> {
+public class BusStudentAdapter extends RecyclerView.Adapter<BusStudentAdapter.VH> {
 
-    List<StudentModel> list;
-    Context context;
+    public interface OnStudentClickListener {
+        void onStudentClick(BusStudentModel student);
+    }
 
-    public BusStudentAdapter(List<StudentModel> list, Context context) {
-        this.list = list;
+    private final Context context;
+    private final List<BusStudentModel> list;
+    private final OnStudentClickListener listener;
+
+    public BusStudentAdapter(Context context, List<BusStudentModel> list, OnStudentClickListener listener) {
         this.context = context;
+        this.list = list;
+        this.listener = listener;
     }
 
     @NonNull
     @Override
     public VH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View v = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_bus_student, parent, false);
+        View v = LayoutInflater.from(context)
+                .inflate(R.layout.item_bus_student_card, parent, false);
         return new VH(v);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull VH h, int pos) {
+    public void onBindViewHolder(@NonNull VH h, int position) {
+        BusStudentModel m = list.get(position);
 
-        StudentModel s = list.get(pos);
+        String name = m.studentName != null ? m.studentName : "?";
+        h.tvAvatar.setText(name.isEmpty() ? "?" : String.valueOf(name.charAt(0)).toUpperCase());
 
-        h.tvName.setText(s.getName());
-        h.tvReg.setText(s.getRegisterNo());
-        h.tvPhone.setText(s.getPhone());
-        h.tvBus.setText("Bus " + s.getBusNumber());
+        h.tvStudentName.setText(name);
+        h.tvRegNo.setText(m.registerNo != null ? m.registerNo : "--");
+        h.tvBusNumber.setText("Bus " + (m.busNumber != null ? m.busNumber : "--"));
+        h.tvRoute.setText("Stop: " + (m.sector != null ? m.sector : "--"));
 
+        String status = "ACTIVE";
+        if (m.status != null) status = m.status.toUpperCase();
+        h.tvStatus.setText(status);
+        
+        if ("ACTIVE".equalsIgnoreCase(status) || "APPROVED".equalsIgnoreCase(status)) {
+            h.tvStatus.setTextColor(Color.parseColor("#10B981"));
+        } else if ("PENDING".equalsIgnoreCase(status)) {
+            h.tvStatus.setTextColor(Color.parseColor("#F59E0B"));
+        } else {
+            h.tvStatus.setTextColor(Color.parseColor("#EF4444"));
+        }
+
+        h.itemView.setOnClickListener(v -> {
+            if (listener != null) listener.onStudentClick(m);
+        });
     }
 
     @Override
@@ -48,15 +71,17 @@ public class BusStudentAdapter
     }
 
     static class VH extends RecyclerView.ViewHolder {
+        TextView tvAvatar, tvStudentName, tvRegNo,
+                tvBusNumber, tvRoute, tvStatus;
 
-        TextView tvName, tvReg, tvPhone, tvBus;
-
-        VH(View v) {
+        VH(@NonNull View v) {
             super(v);
-            tvName = v.findViewById(R.id.tvName);
-            tvReg = v.findViewById(R.id.tvReg);
-            tvPhone = v.findViewById(R.id.tvPhone);
-            tvBus = v.findViewById(R.id.tvBus);
+            tvAvatar = v.findViewById(R.id.tvAvatar);
+            tvStudentName = v.findViewById(R.id.tvStudentName);
+            tvRegNo = v.findViewById(R.id.tvRegNo);
+            tvBusNumber = v.findViewById(R.id.tvBusNumber);
+            tvRoute = v.findViewById(R.id.tvRoute);
+            tvStatus = v.findViewById(R.id.tvStatus);
         }
     }
 }
